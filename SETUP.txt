@@ -1,0 +1,37 @@
+CALIFONIA GROUP - MEMBERS' APP: SETUP (about 10 minutes, once)
+
+WHAT YOU HAVE
+index.html, sw.js, manifest.webmanifest, icon-192.png, icon-512.png = the app itself (never changes).
+data.json = the group's records, locked with your passcode. You create it from your admin app.
+
+STEP 1 - Make data.json
+In your admin app: Rules > "Members app: publish an update". Type a passcode (8+ characters,
+a few words is best), type it again, tap "Download data.json". Keep this passcode safe;
+you will give it to members.
+
+STEP 2 - Put the files online (free, GitHub Pages)
+1. Create a free account at github.com and tap "New repository". Name it califonia. Keep it Public.
+2. Tap "uploading an existing file" (or Add file > Upload files) and select all 6 files:
+   index.html, sw.js, manifest.webmanifest, icon-192.png, icon-512.png, data.json. Tap Commit changes.
+3. Go to Settings > Pages. Under "Branch" choose main and "/ (root)", then Save.
+4. After about 1-2 minutes your app is at:  https://YOURUSERNAME.github.io/califonia/
+
+STEP 3 - Members install it
+Send members the link and the passcode. On Android: open the link in Chrome, tap "Install app"
+(or the 3-dot menu > Install app / Add to Home screen). They enter the passcode once.
+
+HOW TO PUSH AN UPDATE (about 1 minute)
+Whenever you change anything in your admin app:
+1. Rules > Members app > enter the SAME passcode twice > Download data.json.
+2. On GitHub, open your califonia repository > Add file > Upload files > choose the new data.json
+   > Commit changes. (It replaces the old one.)
+Members get the new figures next time they open the app (or bring it back to the screen).
+You never need to reinstall anything. If you ever use a different passcode, members will be asked
+for the new one.
+
+GOOD TO KNOW
+- Members can only read. Nothing they do can change your records.
+- Their phone numbers are removed from the members' copy.
+- data.json is locked (AES encryption) so strangers who find the link cannot read it.
+  A longer passcode is safer.
+- Offline: the app opens with the last records it downloaded.

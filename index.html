@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#080808"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Califonia"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<title>Califonia Group</title>
+<style>
+:root{--bg:#f7f1df;--card:#fffdf6;--ink:#1d1a10;--mut:#6d6650;--gold:#9a6f00;--gb:#f2b705;--line:#e4d8b4;--ok:#17803a;--bad:#bb3a2c;--hl:#fff0b8;--on:#1d1a10;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#080808;--card:#15120b;--ink:#f4eddb;--mut:#a89f86;--gold:#f2b705;--line:#3b3119;--ok:#3ddc73;--bad:#ff7060;--hl:#2b2305}}
+:root[data-theme="dark"]{--bg:#080808;--card:#15120b;--ink:#f4eddb;--mut:#a89f86;--gold:#f2b705;--line:#3b3119;--ok:#3ddc73;--bad:#ff7060;--hl:#2b2305}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
+button,input,select{font:inherit;color:inherit}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:2px solid var(--gb)}
+h1{margin:0;font-size:22px;letter-spacing:.5px;color:var(--gold);font-weight:800}
+h2{margin:18px 0 8px;font-size:22px;color:var(--gold)}
+main{max-width:720px;margin:0 auto;padding:12px 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:10px 0}
+.hero{border:2px solid var(--gb);background:var(--hl)}
+.big{font-size:34px;font-weight:800;line-height:1.05;color:var(--gold)}
+.mut{color:var(--mut);font-size:16px}
+.row{display:flex;align-items:center;gap:10px;padding:10px 6px;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}.row .n{width:26px;color:var(--gold);font-weight:800}.row .nm{flex:1;font-weight:600}
+.row.now{background:var(--hl);border-radius:8px}
+.pill{font-size:14px;padding:2px 9px;border-radius:99px;border:1px solid var(--line)}
+.ok{color:var(--ok);border-color:var(--ok)}.bad{color:var(--bad);border-color:var(--bad)}.gd{color:var(--gold);border-color:var(--gold)}
+.btn{background:var(--gb);color:var(--on);border:0;border-radius:8px;padding:10px 14px;font-weight:700;cursor:pointer;min-height:44px}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.chk{width:44px;height:44px;border-radius:8px;border:2px solid var(--gold);background:transparent;cursor:pointer;color:var(--ok);font-size:24px;font-weight:800}
+.chk.on{background:var(--ok);color:#fff;border-color:var(--ok)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.grid .card{margin:0;text-align:center}.grid b{font-size:22px;color:var(--gold)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{padding:8px 6px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}td:first-child,th:first-child{text-align:left}th{color:var(--gold)}
+label{display:block;margin:8px 0 3px;color:var(--mut);font-size:16px}
+input,select,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);min-height:44px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;overflow-x:auto;background:var(--card);border-top:2px solid var(--gb);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav button{flex:1;background:none;border:0;padding:12px 2px;font-weight:700;font-size:15px;color:var(--mut);cursor:pointer;min-height:52px}
+.pg{height:8px;background:var(--line);border-radius:9px;overflow:hidden}.pg i{display:block;height:100%;background:var(--ok)}
+.alert{background:var(--hl);border:2px solid var(--gb);border-radius:10px;padding:8px 12px;margin:10px 0;display:flex;align-items:center;justify-content:space-between;gap:8px}.sm{padding:6px 10px;min-height:40px}.brand{display:flex;align-items:center;gap:10px;min-width:0}#lg{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--gb)}#lg[hidden]{display:none}textarea{resize:vertical}
+nav button{flex:1 0 auto;padding:12px 14px}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.kp .card{margin:0}.two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}.two .card{margin:10px 0}
+@media (min-width:900px){nav{top:0;right:auto;width:170px;flex-direction:column;border-top:0;border-right:2px solid var(--gb);padding-top:12px}nav button{text-align:left;flex:0 0 auto}main,header{margin-left:170px}main{max-width:1000px}body{padding-bottom:20px}#toast{bottom:30px}}
+@media print{nav,header,.bar,dialog{display:none!important}main,header{margin:0}body{background:#fff;color:#000}}
+nav button.on{color:var(--on);background:var(--gb)}
+dialog{border:2px solid var(--gb);border-radius:12px;background:var(--card);color:var(--ink);max-width:340px;width:90%}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+#toast.s{opacity:1}
+:focus-visible{outline:3px solid var(--gb);outline-offset:2px}
+</style></head><body>
+<header><div class=brand><img id=lg alt="Group logo" hidden><h1>CALIFONIA GROUP</h1></div><button class="btn alt" id="th" aria-label="Switch theme">Theme</button></header>
+<main id="m"><div class="card mut">Loading…</div></main>
+<nav id="nv"></nav>
+<dialog id="dlg"></dialog><div id="toast" role="status"></div>
+<script>
+var $=function(s){return document.querySelector(s)};
+var N=[];
+var DAY=864e5,START=new Date(2026,11,7),KEY="califonia_v1",tab="dash",view=null,S;
+function kes(n){return "Ksh "+Number(n).toLocaleString("en-KE")}
+function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function fd(d){return d.toLocaleDateString("en-GB",{weekday:"short",day:"2-digit",month:"short",year:"numeric"})}
+function slot(c,i){return new Date(2026,11,7+7*(c*N.length+i))}
+function monday(d){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return x}
+function cur(){var w=Math.max(0,Math.round((monday(new Date())-START)/(7*DAY)));return{c:Math.floor(w/N.length),i:w%N.length}}
+function loc(){try{var r=localStorage.getItem(KEY);return r?JSON.parse(r):null}catch(e){return null}}
+
+function toast(t){var e=$("#toast");e.textContent=t;e.className="s";setTimeout(function(){e.className=""},1800)}
+function paid(k){return S.pay.filter(function(p){return p.k==k})[0]}
+function pot(date){var a=iso(new Date(date.getTime()-8*DAY)),b=iso(date);return S.ledger.filter(function(e){return e.t=="Savings"&&e.d>=a&&e.d<b}).reduce(function(s,e){return s+e.a},0)}
+function tot(m,t){return S.ledger.filter(function(e){return e.m==m&&(!t||e.t==t)}).reduce(function(s,e){return s+e.a},0)}
+function go(t){tab=t;view=null;render()}
+function nav(){var T=[["dash","Home"],["mem","Members"],["led","Ledger"],["rot","Rotation"],["inv","Invest"],["fun","Funds"],["mt","Meetings"],["his","History"],["rep","Reports"],["abt","About"],["rul","Rules"]];
+$("#nv").innerHTML=T.map(function(x){return '<button class="'+(tab==x[0]?"on":"")+'" onclick="go(\''+x[0]+'\')">'+x[1]+'</button>'}).join("")}
+function render(){nav();$("#m").innerHTML=banner()+{abt:rAbt,dash:rDash,mem:rMem,inv:rInv,his:rHis,rep:rRep,rot:rRot,led:rLed,fun:rFun,mt:rMt,rul:rRul}[tab]();if(RO)lock();window.scrollTo(0,0)}
+
+function rRot(){var c=cur(),L=N.length,mon=iso(monday(new Date())),cd=slot(c.c,c.i),pd=paid(c.c+"-"+c.i),pre=mon<iso(slot(0,0)),nx=(c.i+1)%L,
+h='<h2 style="margin-top:0">CommonGround Rotation</h2><div class="card hero"><div class=mut>'+(pre?"Starts Monday "+fd(cd):"Up next \u00b7 This Monday, "+fd(cd))+' \u00b7 Round '+(c.c+1)+'</div><div class=big>'+N[c.i]+'</div><div class=mut>'+(pd&&pd.a!=null?"Payout recorded: "+kes(pd.a)+" \u00b7 ":"")+'Then <b>'+N[nx]+'</b> on '+slot(c.c+(c.i+1>=L?1:0),nx).toLocaleDateString("en-GB")+'</div><div class=bar>'+(pd?'<button class="btn alt" onclick="undo(\''+c.c+"-"+c.i+'\')">Undo payout record</button>':'<button class=btn onclick="payDlg('+c.c+','+c.i+')">Record payout</button>')+'<button class="btn alt" onclick="wa()">Share on WhatsApp</button></div></div>';
+if(view===null)view=c.c;view=Math.max(0,view);
+var dn=[],up=[],i;for(i=0;i<L;i++)(iso(slot(view,i))<mon?dn:up).push(i);
+function row(i,hl){var d=slot(view,i),p=paid(view+"-"+i);return'<div class="row'+(hl?" now":"")+'"><span class=n>'+(i+1)+'.</span><span class=nm>'+N[i]+'<div class=mut>'+d.toLocaleDateString("en-GB")+(p&&p.a!=null?" \u00b7 paid "+kes(p.a):"")+'</div></span>'+(iso(d)<mon?'<span class="pill ok">Completed</span>':hl?'<span class="pill gd">'+(iso(d)==mon?"This Monday":"Next")+'</span>':'<span class=pill>Upcoming</span>')+'</div>'}
+h+='<div class=bar style="justify-content:space-between;align-items:center"><button class="btn alt" onclick="view--;render()" '+(view<=0?"disabled":"")+'>Back</button><b>Round '+(view+1)+'</b><button class="btn alt" onclick="view++;render()">Next</button></div>';
+h+='<h2>Up next</h2><div class=card>'+(up.length?up.map(function(i,k){return row(i,k==0&&view==c.c)}).join(""):'<span class=mut>No turns left in this round.</span>')+'</div>';
+h+='<h2>Completed</h2><div class=card>'+(dn.length?dn.map(function(i){return row(i,0)}).join(""):'<span class=mut>No completed turns in this round yet.</span>')+'</div>';
+h+='<h2>Monday rotation dates</h2><div class="card scroll"><table><tr><th>No.</th><th style="text-align:left">Member</th><th>Rotation date</th></tr>'+N.map(function(n,i){var cu=view==c.c&&i==c.i;return'<tr'+(cu?' style="background:var(--hl);font-weight:700"':'')+'><td>'+(i+1)+'</td><td style="text-align:left">'+n+'</td><td>'+slot(view,i).toLocaleDateString("en-GB")+'</td></tr>'}).join("")+'</table></div>';
+return h+'<p class=mut>The schedule moves to the next member every Monday on its own, from the calendar date, so you never need to mark a turn as completed. After the last member it starts a new round in the same order.</p>'}
+function render2(){render()}
+function payDlg(c,i){var d=slot(c,i),D=$("#dlg");D.innerHTML='<h2 style="margin-top:0">Pay out '+N[i]+'</h2><div class="mut">'+fd(d)+'</div><label for="pa">Amount paid (Ksh)</label><input id="pa" type="number" inputmode="numeric" value="'+pot(d)+'"><div class="bar"><button class="btn" onclick="payOk('+c+','+i+')">Save payout</button><button class="btn alt" onclick="$(\'#dlg\').close()">Cancel</button></div>';D.showModal()}
+function payOk(c,i){S.pay.push({k:c+"-"+i,d:iso(slot(c,i)),m:i,a:+$("#pa").value||0});save();$("#dlg").close();toast("Payout saved");render2()}
+function undo(k){S.pay=S.pay.filter(function(p){return p.k!=k});save();toast("Payout undone");render2()}
+function wa(){var c=cur(),t="*CALIFONIA GROUP*\nThis Monday ("+fd(slot(c.c,c.i))+") the payout goes to *"+N[c.i]+"*.\nNext Monday: "+N[(c.i+1)%N.length]+".\nPay via M-Pesa Agent 2110272 (YOUNG TOUCH HOLDINGS) or cash to Kim.";
+window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank")}
+
+function rLed(){var s=0,w=0,f=0,h="";S.ledger.forEach(function(e){if(e.t=="Savings")s+=e.a;else if(e.t=="Welfare")w+=e.a;else if(e.t=="Fine")f+=e.a});
+h+='<div class="grid"><div class="card"><div class="mut">Savings'+(S.ovr&&S.ovr.sav!=null?" (manual)":"")+'</div><b>'+kes(ov("sav",s))+'</b></div><div class="card"><div class="mut">Welfare</div><b>'+kes(w)+'</b></div><div class="card"><div class="mut">Fines</div><b>'+kes(f)+'</b></div></div>';
+h+='<h2>Record a payment</h2><div class="card"><label for="lm">Member</label><select id="lm">'+N.map(function(n,i){return '<option value="'+i+'">'+n+'</option>'}).join("")+'</select>'+
+'<label for="lt">Type</label><select id="lt" onchange="pre()"><option>Savings</option><option>Welfare</option><option>Fine</option></select>'+
+'<label for="la">Amount (Ksh)</label><input id="la" type="number" inputmode="numeric" placeholder="e.g. 350"><div class="bar" id="qk"></div>'+
+'<label for="ld">Date</label><input id="ld" type="date" value="'+iso(new Date())+'"><div class="bar"><button class="btn" onclick="addL()">Add to ledger</button></div></div>';
+h+='<h2>Member balances</h2><div class="card scroll"><table><tr><th>Member</th><th>Savings</th><th>Welfare</th><th>Fines</th></tr>'+N.map(function(n,i){return '<tr><td>'+(i+1)+'. '+n+'</td><td>'+tot(i,"Savings").toLocaleString()+'</td><td>'+tot(i,"Welfare").toLocaleString()+'</td><td>'+tot(i,"Fine").toLocaleString()+'</td></tr>'}).join("")+'</table></div>';
+h+='<h2>Recent entries</h2><div class="card">'+S.ledger.slice().sort(function(a,b){return a.d<b.d?1:-1}).slice(0,200).map(function(e){return '<div class="row"><span class="nm">'+N[e.m]+'<div class="mut">'+e.d.split("-").reverse().join("/")+' · '+e.t+(e.note?" · "+e.note:"")+'</div></span><b>'+kes(e.a)+'</b><button class="btn alt sm" onclick="ledDlg(\''+e.id+'\')">Edit</button><button class="btn alt" aria-label="Delete entry" onclick="delL(\''+e.id+'\')">✕</button></div>'}).join("")+'</div><div class="bar"><button class="btn alt" onclick="csv()">Download CSV</button></div>';
+return h}
+function pre(){var t=$("#lt").value,q=$("#qk");q.innerHTML=t=="Welfare"?'<button class="btn alt" onclick="$(\'#la\').value=150">150 welfare</button>':t=="Fine"?'<button class="btn alt" onclick="$(\'#la\').value=50">50 late</button><button class="btn alt" onclick="$(\'#la\').value=100">100 absent</button>':''}
+function addL(){var a=+$("#la").value;if(!(a>0)){toast("Enter an amount above 0");return}
+S.ledger.push({id:"e"+Date.now(),d:$("#ld").value||iso(new Date()),m:+$("#lm").value,t:$("#lt").value,a:a});save();toast("Added to ledger");render()}
+function delL(id){S.ledger=S.ledger.filter(function(e){return e.id!=id});save();toast("Entry deleted");render()}
+function csv(){var r="Date,Member,Type,Amount,Note\n"+S.ledger.map(function(e){return [e.d,N[e.m],e.t,e.a,e.note||""].join(",")}).join("\n");
+dl(r,"califonia-ledger.csv")}
+
+function rPay(){var P=S.pay.slice().sort(function(a,b){return a.d<b.d?1:-1}),sum=P.reduce(function(s,p){return s+(p.a||0)},0),c=cur(),pend=[];
+for(var r=0;r<=c.c;r++)for(var i=0;i<N.length;i++)if(slot(r,i)<monday(new Date())&&!paid(r+"-"+i))pend.push({r:r,i:i});
+var h='<div class="grid"><div class="card"><div class="mut">Payouts</div><b>'+P.length+'</b></div><div class="card"><div class="mut">Paid out</div><b>'+kes(sum)+'</b></div><div class="card"><div class="mut">Unrecorded</div><b>'+pend.length+'</b></div></div>';
+if(pend.length)h+='<h2>Completed turns without a payout record</h2><div class="card">'+pend.map(function(x){return '<div class="row"><span class="nm">'+N[x.i]+'<div class="mut">Round '+(x.r+1)+' · '+slot(x.r,x.i).toLocaleDateString("en-GB")+'</div></span><button class="btn" onclick="payDlg('+x.r+','+x.i+')">Mark paid</button></div>'}).join("")+'</div>';
+return h+'<h2>Payout history</h2><div class="card">'+(P.length?P.map(function(p){return '<div class="row"><span class="nm">'+N[p.m]+'<div class="mut">'+p.d.split("-").reverse().join("/")+' · \'+(p.k[0]=="L"?"Earlier round":"Round "+(+p.k.split("-")[0]+1))+\'</div></span><b>'+(p.a!=null?kes(p.a):"Amount not recorded")+'</b><button class="btn alt sm" aria-label="Remove payout" onclick="undo(\''+p.k+'\')">\u2715</button></div>'}).join(""):'<p class="mut">No payouts yet. Mark one as paid from the Rotation tab.</p>')+'</div>'}
+
+function rRul(){var o=[["Chairperson","Kanyare","0799712015"],["Secretary","Nelson","0701411489"],["Treasurer","Kim","0724339046"]];
+return '<h2>California Digital Services</h2><p class="mut">Korogocho (@ Kim’s shop), Nairobi · Korogocho Ward, Ruaraka Sub-County</p>'+
+'<div class="card"><b>Officials</b>'+o.map(function(x){return '<div class="row"><span class="nm">'+x[1]+'<div class="mut">'+x[0]+'</div></span><a class="btn" style="text-decoration:none" href="tel:'+x[2]+'">Call '+x[2]+'</a></div>'}).join("")+'</div>'+
+'<div class="card"><b>Pay by M-Pesa</b><div class="mut">YOUNG TOUCH HOLDINGS. Forward the confirmation message to Nelson.</div><div class="bar"><button class="btn" onclick="cp(\'2110272\')">Copy agent 2110272</button><button class="btn alt" onclick="cp(\'2105497\')">Copy store 2105497</button></div></div>'+
+'<div class="card"><b>Fees and fines</b><div class="row"><span class="nm">Joining fee</span><b>Ksh 500</b></div><div class="row"><span class="nm">Welfare</span><b>Ksh 150</b></div><div class="row"><span class="nm">Late to meeting</span><b>Ksh 50</b></div><div class="row"><span class="nm">Absent, no apology</span><b>Ksh 100</b></div><div class="row"><span class="nm">Late loan repayment</span><b>10% of installment</b></div></div>'+
+'<h2>Loan calculator</h2><div class="card" data-keep><label for="cm">Member</label><select id="cm" onchange="calc()">'+N.map(function(n,i){return '<option value="'+i+'">'+n+'</option>'}).join("")+'</select><label for="cl">Loan amount (Ksh)</label><input id="cl" type="number" inputmode="numeric" oninput="calc()"><label for="cmo">Months to repay (max 12)</label><input id="cmo" type="number" value="6" min="1" max="12" oninput="calc()"><div id="cr" class="mut" style="margin-top:10px">Enter an amount to see the monthly installment.</div></div>'+
+'<div class="card"><b>Key rules</b><p class="mut">Loans need 3 months active membership, up to 3× savings, and 2 guarantors. Interest is 10% a year on a reducing balance. Emergency loans are repaid within 30 days. Members stop being active after 3 months of non-payment. Disputes go: talk, Executive Committee (14 days), Arbitration (21 days), external mediator.</p></div>'+
+''+mbPanel()+ovPanel()+secPanel()}
+function calc(){var m=+$("#cm").value,max=3*tot(m,"Savings"),a=+$("#cl").value,n=Math.min(12,Math.max(1,+$("#cmo").value||1)),r=.1/12,o="Maximum for "+N[m]+": <b>"+kes(max)+"</b>";
+if(a>0){var pm=r?a*r/(1-Math.pow(1+r,-n)):a/n;o+=a>max?'<br><span style="color:var(--bad)">Above the limit of 3× savings.</span>':'';o+='<br>Monthly installment: <b>'+kes(Math.round(pm))+'</b> · Total interest: <b>'+kes(Math.round(pm*n-a))+'</b>'}
+$("#cr").innerHTML=o}
+function cp(t){try{navigator.clipboard.writeText(t).then(function(){toast("Copied "+t)},function(){toast(t)})}catch(e){toast(t)}}
+var mid=null;
+function dd(s){return new Date(s+"T00:00:00")}
+function fmt(s){return s.split("-").reverse().join("/")}
+function upc(){var t=iso(new Date());return S.meet.filter(function(x){return x.d>=t}).sort(function(a,b){return a.d<b.d?-1:1})[0]}
+function dleft(x){return Math.round((dd(x.d)-dd(iso(new Date())))/DAY)}
+function mo(id){return '<select id="'+id+'">'+N.map(function(n,i){return '<option value="'+i+'">'+n+'</option>'}).join("")+'</select>'}
+function banner(){var h=(own&&loc())?'<div class="alert"><span><b>Older records found on this device</b></span><button class="btn alt sm" onclick="go(\'rul\')">Review</button></div>':"",x=upc(),od=S.loans.filter(function(l){return ls(l).od}).length;
+if(x){var n=dleft(x);if(n<=7)h+='<div class="alert"><span><b>Meeting '+(n==0?"today":n==1?"tomorrow":"in "+n+" days")+'</b> · '+fmt(x.d)+' at '+x.t+'</span><button class="btn alt sm" onclick="go(\'mt\')">Open</button></div>'}
+if(od)h+='<div class="alert"><span><b>'+od+' loan'+(od>1?"s":"")+' overdue</b></span><button class="btn alt sm" onclick="go(\'fun\')">View</button></div>';return h}
+function ls(l){var r=.1/12,n=l.n,pm=r?l.a*r/(1-Math.pow(1+r,-n)):l.a/n,tt=Math.round(pm*n),pd=l.p.reduce(function(s,x){return s+x.a},0),bal=Math.max(0,tt-pd),i=dd(l.d),now=new Date(),k=0;
+while(k<n&&new Date(i.getFullYear(),i.getMonth()+k+1,i.getDate())<=now)k++;
+return{pm:Math.round(pm),tt:tt,paid:pd,bal:bal,od:bal>0&&pd<Math.round(pm*k)-1,due:new Date(i.getFullYear(),i.getMonth()+Math.min(n,k+1),i.getDate()),pen:Math.round(pm*.1),done:bal==0}}
+function rFun(){var wi=S.ledger.filter(function(e){return e.t=="Welfare"}).reduce(function(s,e){return s+e.a},0),wo=S.welfare.reduce(function(s,e){return s+e.a},0),act=S.loans.filter(function(l){return !ls(l).done}),out=act.reduce(function(s,l){return s+ls(l).bal},0);
+var h='<div class="grid"><div class="card"><div class="mut">Welfare fund</div><b>'+kes(wi-wo)+'</b></div><div class="card"><div class="mut">Loans out</div><b>'+kes(ov("loans",out))+'</b></div><div class="card"><div class="mut">Active loans</div><b>'+act.length+'</b></div></div><h2>Loans</h2>';
+h+=S.loans.length?S.loans.map(function(l,j){var s=ls(l),pc=Math.min(100,Math.round(s.paid/s.tt*100));return '<div class="card"><div class="row" style="border:0;padding:0"><span class="nm">'+N[l.m]+' · '+kes(l.a)+'<div class="mut">'+(l.n==1?"Chap Chap":"Development")+' · '+l.n+' month'+(l.n>1?"s":"")+' · issued '+fmt(l.d)+'<br>Guarantors: '+N[l.g1]+', '+N[l.g2]+'</div></span>'+(s.done?'<span class="pill ok">Cleared</span>':s.od?'<span class="pill bad">Overdue</span>':'<span class="pill gd">Active</span>')+'</div><div class="pg" style="margin:10px 0"><i style="width:'+pc+'%"></i></div><div class="mut">Paid '+kes(s.paid)+' of '+kes(s.tt)+' · Balance <b>'+kes(s.bal)+'</b>'+(s.done?'':'<br>Installment '+kes(s.pm)+' · Next due '+s.due.toLocaleDateString("en-GB")+(s.od?'<br>Late penalty: '+kes(s.pen)+' (10% of installment)':''))+'</div><div class="bar">'+(s.done?'':'<button class="btn" onclick="repDlg('+j+')">Record repayment</button>')+'<button class="btn alt" onclick="delLoan('+j+')">Delete</button></div></div>'}).join(""):'<div class="card mut">No loans yet. Issue one below.</div>';
+h+='<div class="card"><b>Issue a loan</b><label for="nm1">Borrower</label>'+mo("nm1")+'<label for="nt">Type</label><select id="nt" onchange="$(\'#nn\').value=this.value==\'c\'?1:6"><option value="d">Development (up to 12 months)</option><option value="c">Chap Chap (30 days)</option></select><label for="na">Amount (Ksh)</label><input id="na" type="number" inputmode="numeric"><label for="nn">Months to repay</label><input id="nn" type="number" value="6" min="1" max="12"><label for="g1">Guarantor 1</label>'+mo("g1")+'<label for="g2">Guarantor 2</label>'+mo("g2")+'<div class="mut">Limit: 3× savings. Guarantors’ savings must cover the loan.</div><div class="bar"><button class="btn" onclick="addLoan()">Issue loan</button></div></div>';
+h+='<h2>Welfare</h2><div class="card"><div class="mut">Collected '+kes(wi)+' · Given out '+kes(wo)+'</div>'+S.welfare.map(function(w,j){return '<div class="row"><span class="nm">'+N[w.m]+'<div class="mut">'+fmt(w.d)+' · '+w.r+'</div></span><b>'+kes(w.a)+'</b><button class="btn alt sm" aria-label="Delete" onclick="delW('+j+')">✕</button></div>'}).join("")+'</div>';
+return h+'<div class="card"><b>Give welfare support</b><label for="wm">Member</label>'+mo("wm")+'<label for="wr">Reason</label><input id="wr" placeholder="e.g. Bereavement, illness, celebration"><label for="wa">Amount (Ksh)</label><input id="wa" type="number" inputmode="numeric"><div class="bar"><button class="btn" onclick="addW()">Record support</button></div></div>'}
+function addLoan(){var m=+$("#nm1").value,a=+$("#na").value,c=$("#nt").value=="c",n=c?1:Math.min(12,Math.max(1,+$("#nn").value||1)),g1=+$("#g1").value,g2=+$("#g2").value,mx=3*tot(m,"Savings");
+if(!(a>0))return toast("Enter a loan amount");if(a>mx)return toast("Limit for "+N[m]+" is "+kes(mx));if(g1==g2||g1==m||g2==m)return toast("Pick two different guarantors");if(tot(g1,"Savings")+tot(g2,"Savings")<a)return toast("Guarantors’ savings must cover the loan");
+S.loans.push({id:"l"+Date.now(),m:m,a:a,n:n,d:iso(new Date()),g1:g1,g2:g2,p:[]});save();toast("Loan issued");render()}
+function repDlg(j){var l=S.loans[j],D=$("#dlg");D.innerHTML='<h2 style="margin-top:0">Repayment: '+N[l.m]+'</h2><div class="mut">Balance '+kes(ls(l).bal)+'</div><label for="ra">Amount (Ksh)</label><input id="ra" type="number" inputmode="numeric" value="'+Math.min(ls(l).pm,ls(l).bal)+'"><div class="bar"><button class="btn" onclick="repOk('+j+')">Save repayment</button><button class="btn alt" onclick="$(\'#dlg\').close()">Cancel</button></div>';D.showModal()}
+function repOk(j){var a=+$("#ra").value;if(!(a>0))return toast("Enter an amount");S.loans[j].p.push({d:iso(new Date()),a:a});save();$("#dlg").close();toast("Repayment saved");render()}
+function delLoan(j){if(confirm("Delete this loan and its repayments?")){S.loans.splice(j,1);save();render()}}
+function addW(){var a=+$("#wa").value;if(!(a>0))return toast("Enter an amount");S.welfare.push({m:+$("#wm").value,r:$("#wr").value||"Welfare support",a:a,d:iso(new Date())});save();toast("Support recorded");render()}
+function delW(j){S.welfare.splice(j,1);save();render()}
+function rMt(){var x=upc(),t=iso(new Date()),h="",all=S.meet.slice().sort(function(a,b){return a.d<b.d?1:-1});
+if(!x)h+='<div class="card mut">No meeting scheduled. Schedule one below. Members need 7 days’ notice.</div>';
+else{var n=dleft(x);h+='<div class="card hero"><div class="mut">Next monthly meeting</div><div class="big">'+fmt(x.d)+'</div><div class="mut">'+x.t+' · '+(n==0?"Today":n+" day"+(n==1?"":"s")+" away")+(n<7?" · under the 7-day notice rule":"")+'<br>'+(x.ag||"Financial reports, loan requests, welfare")+'</div><div class="bar"><button class="btn" onclick="mwa(\''+x.id+'\')">Send WhatsApp reminder</button><button class="btn alt" onclick="ics(\''+x.id+'\')">Add to calendar</button><button class="btn alt" onclick="schDlg(\''+x.id+'\')">Postpone</button></div></div>'}
+h+='<div class="card"><b>Schedule a meeting</b><label for="sd">Date</label><input id="sd" type="date"><label for="st">Start time</label><input id="st" type="time" value="10:00"><label for="sa">Agenda (optional)</label><input id="sa" placeholder="Financial reports, loan requests, welfare"><div class="bar"><button class="btn" onclick="addM()">Schedule meeting</button></div></div>';
+var sel=S.meet.filter(function(y){return y.id==mid})[0]||all.filter(function(y){return y.d<=t})[0]||x;
+if(sel){h+='<h2>Attendance</h2><div class="card"><label for="am">Meeting</label><select id="am" onchange="mid=this.value;render()">'+all.map(function(y){return '<option value="'+y.id+'"'+(y.id==sel.id?" selected":"")+'>'+fmt(y.d)+'</option>'}).join("")+'</select><div class="mut" style="margin:8px 0">Late adds a Ksh 50 fine and absent adds Ksh 100 to the ledger.</div>'+N.map(function(nm,i){var v=sel.att[i];function b(c,l){return '<button class="btn sm'+(v==c?"":" alt")+'" onclick="setAtt(\''+sel.id+'\','+i+',\''+c+'\')">'+l+'</button>'}return '<div class="row"><span class="nm">'+nm+'</span>'+b("P","On time")+b("L","Late")+b("A","Absent")+'</div>'}).join("")+'</div>'}
+if(all.length)h+='<h2>Past meetings</h2><div class="card">'+all.map(function(y){var c={P:0,L:0,A:0};for(var k in y.att)c[y.att[k]]++;return '<div class="row"><span class="nm">'+fmt(y.d)+'<div class="mut">'+y.t+'</div></span><span class="mut">'+c.P+' on time · '+c.L+' late · '+c.A+' absent</span><button class="btn alt sm" aria-label="Delete meeting" onclick="delM(\''+y.id+'\')">\u2715</button></div>'}).join("")+'</div>';
+return h}
+function addM(){var d=$("#sd").value;if(!d)return toast("Pick a date");var x={id:"m"+Date.now(),d:d,t:$("#st").value||"10:00",ag:$("#sa").value,att:{}};S.meet.push(x);save();toast("Meeting scheduled");render()}
+function schDlg(id){var x=S.meet.filter(function(y){return y.id==id})[0],D=$("#dlg");D.innerHTML='<h2 style="margin-top:0">Postpone meeting</h2><label for="pd">New date</label><input id="pd" type="date" value="'+x.d+'"><label for="pt">New time</label><input id="pt" type="time" value="'+x.t+'"><div class="bar"><button class="btn" onclick="schOk(\''+id+'\')">Save</button><button class="btn alt" onclick="$(\'#dlg\').close()">Cancel</button></div>';D.showModal()}
+function schOk(id){var x=S.meet.filter(function(y){return y.id==id})[0];x.d=$("#pd").value||x.d;x.t=$("#pt").value||x.t;save();$("#dlg").close();toast("Updated. Send the new notice");render()}
+function setAtt(id,i,v){var x=S.meet.filter(function(y){return y.id==id})[0],e="a"+id+"-"+i;S.ledger=S.ledger.filter(function(l){return l.id!=e});
+if(x.att[i]==v){delete x.att[i]}else{x.att[i]=v;if(v=="L")S.ledger.push({id:e,d:x.d,m:i,t:"Fine",a:50,note:"Late to meeting"});if(v=="A")S.ledger.push({id:e,d:x.d,m:i,t:"Fine",a:100,note:"Absent, no apology"})}
+mid=id;save();render()}
+function mwa(id){var x=S.meet.filter(function(y){return y.id==id})[0],t="*CALIFONIA GROUP: Monthly meeting*\nDate: "+fd(dd(x.d))+"\nTime: "+x.t+"\nAgenda: "+(x.ag||"Financial reports, loan requests, welfare")+"\nLate arrival: Ksh 50 fine. Absent without apology: Ksh 100 fine.";window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank")}
+function ics(id){var x=S.meet.filter(function(y){return y.id==id})[0],s=x.d.replace(/-/g,"")+"T"+x.t.replace(":","")+"00",c=["BEGIN:VCALENDAR","VERSION:2.0","BEGIN:VEVENT","UID:"+x.id+"@califonia","DTSTAMP:"+s,"DTSTART:"+s,"DURATION:PT2H","SUMMARY:Califonia Group monthly meeting","LOCATION:Korogocho (@ Kim’s shop)","BEGIN:VALARM","TRIGGER:-P1D","ACTION:DISPLAY","DESCRIPTION:Meeting tomorrow","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n"); dl(c,"califonia-meeting.ics")}
+var rk=0,hf=0,RK=["w","m","y"];
+function sum(a,f){return a.reduce(function(s,x){return s+f(x)},0)}
+function fix(){S.loans=S.loans||[];S.welfare=S.welfare||[];S.meet=S.meet||[];S.inv=S.inv||[];S.members=S.members||[];S.ledger=S.ledger||[];S.pay=S.pay||[];S.pay.forEach(function(p){if(p.k.charAt(0)!="L"&&p.d<"2026-12-07")p.k="L"+p.k});N.length=0;S.members.forEach(function(m){N.push(m.n)})}
+function cl(){$("#dlg").close()}
+function clean(s){return String(s||"").replace(/[<>&"']/g,"").trim()}
+function owed(m){var q=S.members[m],wk=Math.max(1,Math.floor((new Date()-dd(q.j))/(7*DAY))+1),tg=Math.max(0,(q.tg||0)*wk-tot(m,"Savings")),wf=Math.max(0,150-tot(m,"Welfare")),ln=sum(S.loans.filter(function(l){return l.m==m}),function(l){return ls(l).bal});return{tg:tg,wf:wf,ln:ln,t:tg+wf+ln}}
+function turn(i){var c=cur(),r,d;for(r=c.c;r<c.c+2;r++){d=slot(r,i);if(d>=monday(new Date()))return d.toLocaleDateString("en-GB")}return"\u2014"}
+function txs(){var t=[];
+S.ledger.forEach(function(e){t.push({d:e.d,w:N[e.m]+" \u00b7 "+e.t+(e.note?" \u00b7 "+e.note:""),i:e.a,o:0,c:e.t,adj:/^(u|o)\d+$/.test(String(e.id))})});
+S.loans.forEach(function(l){t.push({d:l.d,w:N[l.m]+" \u00b7 Loan issued",i:0,o:l.a,c:"Loan"});l.p.forEach(function(p){t.push({d:p.d,w:N[l.m]+" \u00b7 Loan repayment",i:p.a,o:0,c:"Loan"})})});
+S.welfare.forEach(function(w){t.push({d:w.d,w:N[w.m]+" \u00b7 Welfare: "+w.r,i:0,o:w.a,c:"Welfare"})});
+S.pay.forEach(function(p){if(p.a)t.push({d:p.d,w:N[p.m]+" \u00b7 Rotation payout",i:0,o:p.a,c:"Payout"})});
+S.inv.forEach(function(v){t.push({d:v.d,w:v.n+" \u00b7 Investment",i:0,o:v.c,c:"Investment"});v.r.forEach(function(r){t.push({d:r.d,w:v.n+" \u00b7 Investment return",i:r.a,o:0,c:"Investment"})})});
+return t.sort(function(a,b){return a.d<b.d?1:-1})}
+function key(d,k){return k=="w"?iso(monday(dd(d))):k=="m"?d.slice(0,7):d.slice(0,4)}
+function lab(q,k){return k=="w"?q.slice(8)+"/"+q.slice(5,7):k=="m"?q.slice(5)+"/"+q.slice(2,4):q}
+function pl(r){var k=RK[rk];return k=="w"?"Week of "+fmt(r.k):k=="m"?new Date(+r.k.slice(0,4),+r.k.slice(5,7)-1,1).toLocaleDateString("en-GB",{month:"long",year:"numeric"}):r.k}
+function per(k){var M={};txs().forEach(function(t){var q=key(t.d,k),r=M[q]=M[q]||{k:q,l:lab(q,k),i:0,o:0,s:0,b:0};if(t.adj){r.b+=t.i;return}r.i+=t.i;r.o+=t.o;if(t.c=="Savings")r.s+=t.i});return Object.keys(M).sort().map(function(q){return M[q]})}
+function chart(R){if(!R.length)return'<div class=mut>No transactions yet.</div>';var mx=Math.max.apply(null,R.map(function(r){return Math.max(r.i,r.o)}).concat([1])),w=300/R.length,s='<svg viewBox="0 0 320 140" width="100%" role="img" aria-label="Money in and out by period">';
+R.forEach(function(r,k){var x=10+k*w,a=r.i/mx*100,b=r.o/mx*100;s+='<rect x="'+(x+w*.1)+'" y="'+(110-a)+'" width="'+w*.38+'" height="'+a+'" fill="var(--gb)"/><rect x="'+(x+w*.52)+'" y="'+(110-b)+'" width="'+w*.38+'" height="'+b+'" fill="var(--mut)"/><text x="'+(x+w/2)+'" y="126" font-size="9" text-anchor="middle" fill="var(--mut)">'+r.l+'</text>'});
+return s+'</svg><div class=mut>Gold: money in \u00b7 Grey: money out</div>'}
+function kp(l,v,c){return'<div class=card><div class=mut>'+l+'</div><b style="font-size:22px;color:'+(c||"var(--gold)")+'">'+v+'</b></div>'}
+function rDash(){var T=txs(),i=sum(T,function(t){return t.i}),o=sum(T,function(t){return t.o}),sv=sum(S.ledger.filter(function(e){return e.t=="Savings"}),function(e){return e.a}),ow=0,k,c=cur(),L=N.length,dn=0,
+ic=sum(S.inv,function(v){return v.c}),ir=sum(S.inv,function(v){return sum(v.r,function(x){return x.a})}),
+wf=sum(S.ledger.filter(function(e){return e.t=="Welfare"}),function(e){return e.a})-sum(S.welfare,function(w){return w.a});
+for(k=0;k<L;k++){ow+=owed(k).t;if(iso(slot(c.c,k))<iso(monday(new Date())))dn++}
+var h='<div class=kp>'+kp("Cash balance"+(S.ovr&&S.ovr.cash!=null?" (manual)":""),kes(ov("cash",i-o)))+kp("Total savings"+(S.ovr&&S.ovr.sav!=null?" (manual)":""),kes(ov("sav",sv)))+kp("Outstanding"+(S.ovr&&S.ovr.out!=null?" (manual)":""),kes(ov("out",ow)),ov("out",ow)?"var(--bad)":"var(--ok)")+kp("Investment result",kes(ir-ic),ir-ic<0?"var(--bad)":"var(--ok)")+kp("Loans outstanding"+(S.ovr&&S.ovr.loans!=null?" (manual)":""),kes(ov("loans",sum(S.loans,function(l){return ls(l).bal}))))+kp("Welfare fund",kes(wf))+kp("Members",L)+kp("Turns done, round "+(c.c+1),dn+" of "+L)+'</div><div class=two><div class=card><b>Rotation</b><div class=mut>This Monday</div><div class=big>'+N[c.i]+'</div><div class=mut>'+fd(slot(c.c,c.i))+'</div>';
+for(k=1;k<=3;k++){var ix=(c.i+k)%L,rd=c.c+Math.floor((c.i+k)/L);h+='<div class=row><span class=n>'+k+'.</span><span class=nm>'+N[ix]+'</span><span class=mut>'+slot(rd,ix).toLocaleDateString("en-GB")+'</span></div>'}
+return h+'<div class=bar><button class=btn onclick="go(\'rot\')">Open rotation</button></div></div><div class=card><b>Recent weeks</b>'+chart(per("w").slice(-8))+'<div class=bar><button class="btn alt" onclick="go(\'rep\')">Full reports</button></div></div></div>'}
+function rMem(){var h='<div class=card><b>Register a member</b><label for=mn>Full name</label><input id=mn><label for=mp>Phone</label><input id=mp type=tel inputmode=tel placeholder="07XXXXXXXX"><label for=mg>Weekly target (Ksh, 0 = flexible)</label><input id=mg type=number inputmode=numeric value=0><div class=mut>New members join the end of the rotation, so turn dates after the current round move to fit.</div><div class=bar><button class=btn onclick="addMem()">Add member</button></div></div><div class=kp>';
+return h+S.members.map(function(m,i){var o=owed(i);return'<div class=card><div class=row style="border:0;padding:0"><span class=nm>'+(i+1)+'. '+m.n+'<div class=mut>'+(RO?"":(m.ph?'<a href="tel:'+m.ph+'" style="color:var(--gold)">'+m.ph+'</a>':"No phone")+' \u00b7 ')+'Joined '+fmt(m.j)+'</div></span><button class="btn alt sm" onclick="memDlg('+i+')">Edit</button><button class="btn alt sm" onclick="delMem('+i+')">Delete</button></div><div class=mut style="margin-top:8px">Savings <b>'+kes(tot(i,"Savings"))+'</b> \u00b7 Welfare '+kes(tot(i,"Welfare"))+' \u00b7 Fines '+kes(tot(i,"Fine"))+'<br>Next turn: '+turn(i)+'<br>Outstanding: <b style="color:'+(o.t?"var(--bad)":"var(--ok)")+'">'+kes(o.t)+'</b>'+(o.t?' (target '+kes(o.tg)+', welfare '+kes(o.wf)+', loans '+kes(o.ln)+')':'')+'</div></div>'}).join("")+'</div>'}
+function addMem(){var n=clean($("#mn").value);if(!n)return toast("Enter the member name");S.members.push({n:n,ph:clean($("#mp").value),j:iso(new Date()),tg:+$("#mg").value||0});fix();save();toast(n+" added");render()}
+function memDlg(i){var m=S.members[i],D=$("#dlg");D.innerHTML='<h2 style="margin-top:0">Edit member</h2><label for=en>Name</label><input id=en value="'+m.n+'"><label for=ep>Phone</label><input id=ep type=tel value="'+m.ph+'"><label for=ej>Joined</label><input id=ej type=date value="'+m.j+'"><label for=et>Weekly target (Ksh, 0 = flexible)</label><input id=et type=number value="'+(m.tg||0)+'"><div class=bar><button class=btn onclick="memOk('+i+')">Save</button><button class="btn alt" onclick="cl()">Cancel</button></div>';D.showModal()}
+function memOk(i){var m=S.members[i];m.n=clean($("#en").value)||m.n;m.ph=clean($("#ep").value);m.j=$("#ej").value||m.j;m.tg=+$("#et").value||0;fix();save();cl();toast("Member updated");render()}
+function rInv(){var ic=sum(S.inv,function(v){return v.c}),ir=sum(S.inv,function(v){return sum(v.r,function(x){return x.a})}),col=function(p){return p<0?"var(--bad)":"var(--ok)"};
+var h='<div class=grid><div class=card><div class=mut>Invested</div><b>'+kes(ic)+'</b></div><div class=card><div class=mut>Returns</div><b>'+kes(ir)+'</b></div><div class=card><div class=mut>Profit</div><b style="color:'+col(ir-ic)+'">'+kes(ir-ic)+'</b></div></div>';
+h+=S.inv.length?S.inv.map(function(v,j){var t=sum(v.r,function(x){return x.a}),p=t-v.c;return'<div class=card><div class=row style="border:0;padding:0"><span class=nm>'+v.n+'<div class=mut>'+fmt(v.d)+' \u00b7 Invested '+kes(v.c)+'</div></span><b style="color:'+col(p)+'">'+(p>=0?"+":"")+kes(p)+'</b></div><div class=mut>Returns '+kes(t)+' \u00b7 ROI '+(v.c?Math.round(p/v.c*100):0)+'%'+v.r.map(function(x){return'<br>'+fmt(x.d)+' \u00b7 '+kes(x.a)+(x.n?' \u00b7 '+x.n:'')}).join("")+'</div><div class=bar><button class=btn onclick="retDlg('+j+')">Record return</button><button class="btn alt" onclick="delInv('+j+')">Delete</button></div></div>'}).join(""):'<div class="card mut">No investments yet. Record the first one below.</div>';
+return h+'<div class=card><b>Record an investment</b><label for=vn>What was bought or funded</label><input id=vn placeholder="e.g. Motorbike, stock, small business"><label for=vd>Date</label><input id=vd type=date value="'+iso(new Date())+'"><label for=vc>Amount invested (Ksh)</label><input id=vc type=number inputmode=numeric><div class=bar><button class=btn onclick="addInv()">Save investment</button></div></div>'}
+function addInv(){var n=clean($("#vn").value),c=+$("#vc").value;if(!n||!(c>0))return toast("Enter a name and an amount");S.inv.push({id:"v"+Date.now(),n:n,d:$("#vd").value||iso(new Date()),c:c,r:[]});save();toast("Investment saved");render()}
+function retDlg(j){var D=$("#dlg");D.innerHTML='<h2 style="margin-top:0">Record return: '+S.inv[j].n+'</h2><label for=ra2>Amount received (Ksh)</label><input id=ra2 type=number inputmode=numeric><label for=rn2>Note (optional)</label><input id=rn2><div class=bar><button class=btn onclick="retOk('+j+')">Save return</button><button class="btn alt" onclick="cl()">Cancel</button></div>';D.showModal()}
+function retOk(j){var a=+$("#ra2").value;if(!(a>0))return toast("Enter an amount");S.inv[j].r.push({d:iso(new Date()),a:a,n:clean($("#rn2").value)});save();cl();toast("Return recorded");render()}
+function delInv(j){if(confirm("Delete this investment and its returns?")){S.inv.splice(j,1);save();render()}}
+function SH(k){hf=k;render()}
+function rHis(){var T=txs().filter(function(t){return hf==0||(hf==1?t.i>0:t.o>0)}),B=["All","Money in","Money out"];
+return'<div class=bar style="margin:0 0 10px">'+B.map(function(b,k){return'<button class="btn'+(hf==k?"":" alt")+'" onclick="SH('+k+')">'+b+'</button>'}).join("")+'</div><div class=card><div class=mut>In '+kes(sum(T,function(t){return t.i}))+' \u00b7 Out '+kes(sum(T,function(t){return t.o}))+' \u00b7 showing latest '+Math.min(100,T.length)+' of '+T.length+'</div>'+T.slice(0,100).map(function(t){return'<div class=row><span class=nm>'+t.w+'<div class=mut>'+fmt(t.d)+'</div></span><b style="color:'+(t.i>0?"var(--ok)":"var(--bad)")+'">'+(t.i?(t.i>0?"+":"\u2212")+kes(Math.abs(t.i)):"\u2212"+kes(t.o))+'</b></div>'}).join("")+'</div>'}
+function SR(k){rk=k;render()}
+function rRep(){var P=per(RK[rk]),R=P.slice().reverse(),B=["Weekly","Monthly","Annual"],ti=sum(P,function(p){return p.i}),to=sum(P,function(p){return p.o});
+return'<div class=bar style="margin:0 0 10px">'+B.map(function(b,k){return'<button class="btn'+(rk==k?"":" alt")+'" onclick="SR('+k+')">'+b+'</button>'}).join("")+'</div><div class=card>'+chart(P.slice(-8))+'</div><div class="card scroll"><table><tr><th>Period</th><th>Savings</th><th>Balance update</th><th>In</th><th>Out</th><th>Net</th></tr>'+R.map(function(p){return'<tr><td>'+pl(p)+'</td><td>'+p.s.toLocaleString()+'</td><td>'+p.b.toLocaleString()+'</td><td>'+p.i.toLocaleString()+'</td><td>'+p.o.toLocaleString()+'</td><td style="color:'+(p.i-p.o<0?"var(--bad)":"var(--ok)")+'">'+(p.i-p.o).toLocaleString()+'</td></tr>'}).join("")+'<tr><th>Total</th><th>'+sum(P,function(p){return p.s}).toLocaleString()+'</th><th>'+sum(P,function(p){return p.b}).toLocaleString()+'</th><th>'+ti.toLocaleString()+'</th><th>'+to.toLocaleString()+'</th><th>'+(ti-to).toLocaleString()+'</th></tr></table></div><div class=bar><button class=btn onclick="window.print()">Print or save as PDF</button><button class="btn alt" onclick="repCsv()">Download CSV</button></div><p class=mut>Amounts are in Ksh. Balance updates are lump-sum corrections to member totals, so they are kept out of In and Net. Money in is savings, welfare, fines, loan repayments and investment returns. Money out is payouts, loans issued, welfare support and investments.</p>'}
+function repCsv(){dl("Period,Savings,Balance update,Money in,Money out,Net\n"+per(RK[rk]).map(function(p){return[pl(p),p.s,p.b,p.i,p.o,p.i-p.o].join(",")}).join("\n"),"califonia-"+["weekly","monthly","annual"][rk]+"-report.csv")}
+var db=null,own=false,tm=0,ME="";
+function gate(t){$("#nv").innerHTML="";$("#m").innerHTML='<div class=card style="text-align:center;margin-top:40px"><div class=big style="font-size:26px">Private</div><p class=mut>'+t+'</p></div>'}
+function save(){clearTimeout(tm);tm=setTimeout(function(){if(own&&db)db.doc("books/main").set({json:JSON.stringify(S)}).catch(function(e){toast("Not saved: "+((e&&e.message)||"error"))})},400)}
+function secPanel(){return'<div class=card><b>Security</b><p class=mut>Administrator'+(ME?": "+clean(ME):"")+'. Records are kept in the secured database. Only the owner account can read or change them, and other members have no access.</p>'+(loc()?'<p class=mut>Records saved on this device before were found.</p><div class=bar><button class=btn onclick="imp()">Import records from this device</button></div>':"")+'<div class=bar><button class="btn alt" onclick="bk()">Download full backup (JSON)</button></div><label for=rf>Restore from a backup file</label><input id=rf type=file accept=".json,application/json" onchange="rst(this)"></div>'}
+function imp(){var o=loc();if(o&&confirm("Replace the database records with the ones saved on this device?")){o.members=o.members||S.members;S=o;fix();save();try{localStorage.removeItem(KEY)}catch(e){}toast("Records imported");render()}}
+function bk(){var o=JSON.parse(JSON.stringify(S));o.about=A||{};o.logo=LG||"";o.photo=PF||"";dl(JSON.stringify(o,null,1),"califonia-backup.json")}
+function ledDlg(id){var e=S.ledger.filter(function(x){return x.id==id})[0],D=$("#dlg");D.innerHTML='<h2 style="margin-top:0">Edit entry</h2><label for=lm2>Member</label><select id=lm2>'+N.map(function(n,i){return'<option value='+i+(i==e.m?' selected':'')+'>'+n+'</option>'}).join("")+'</select><label for=lt2>Type</label><select id=lt2>'+["Savings","Welfare","Fine"].map(function(t){return'<option'+(t==e.t?' selected':'')+'>'+t+'</option>'}).join("")+'</select><label for=la2>Amount (Ksh)</label><input id=la2 type=number value='+e.a+'><label for=ld2>Date</label><input id=ld2 type=date value='+e.d+'><div class=bar><button class=btn onclick="ledOk(\''+id+'\')">Save</button><button class="btn alt" onclick="cl()">Cancel</button></div>';D.showModal()}
+function ledOk(id){var e=S.ledger.filter(function(x){return x.id==id})[0],a=+$("#la2").value;if(!(a>0))return toast("Enter an amount");e.m=+$("#lm2").value;e.t=$("#lt2").value;e.a=a;e.d=$("#ld2").value||e.d;save();cl();toast("Entry updated");render()}
+function delM(id){if(confirm("Delete this meeting and any fines recorded from its attendance?")){S.meet=S.meet.filter(function(y){return y.id!=id});S.ledger=S.ledger.filter(function(l){return String(l.id).indexOf("a"+id+"-")!=0});save();render()}}
+function delMem(i){var u=S.ledger.some(function(e){return e.m==i})||S.loans.some(function(l){return l.m==i||l.g1==i||l.g2==i})||S.welfare.some(function(w){return w.m==i})||S.pay.some(function(p){return p.m==i});
+if(u)return toast("This member has records. Delete those first.");if(!confirm("Remove "+N[i]+"? Rotation dates after this point will shift."))return;
+function sh(o,k){if(o[k]>i)o[k]--}S.members.splice(i,1);
+S.ledger.forEach(function(e){sh(e,"m");if(e.id[0]=="a")e.id=e.id.replace(/-(\d+)$/,function(_,n){return"-"+(+n>i?n-1:n)})});S.loans.forEach(function(l){sh(l,"m");sh(l,"g1");sh(l,"g2")});S.welfare.forEach(function(w){sh(w,"m")});S.pay.forEach(function(p){sh(p,"m")});
+S.meet.forEach(function(y){var a={},k;for(k in y.att){if(+k!=i)a[+k>i?+k-1:+k]=y.att[k]}y.att=a});fix();save();toast("Member removed");render()}
+function rst(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!o.members||!o.ledger)throw 0;if(confirm("Replace all current records with this backup?")){var ab=o.about,lg=o.logo,pf=o.photo;delete o.about;delete o.logo;delete o.photo;S=o;fix();save();if(own&&db){if(ab!==undefined){A=ab||{};db.doc("books/about").set(A)}if(lg!==undefined){LG=lg;db.doc("books/logo").set({u:lg})}if(pf!==undefined){PF=pf;db.doc("books/photo").set({u:pf})}}hdr();toast("Backup restored");render()}}catch(e){toast("That file is not a valid backup")}inp.value=""};r.readAsText(f)}
+var DK=iso(new Date());function chk(){var k=iso(new Date());if(k!=DK){DK=k;if(S)render()}}
+setInterval(chk,60000);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});
+function ov(k,v){return S.ovr&&S.ovr[k]!=null?S.ovr[k]:v}
+function ovPanel(){var o=S.ovr||{},f=function(k){return o[k]!=null?o[k]:""};return'<div class=card><b>Dashboard figures</b><p class=mut>Type a figure to override the calculated one on the Home and Funds pages. Leave a box empty to use the calculated figure.</p><label for=os>Total savings (Ksh)</label><input id=os type=number inputmode=numeric value="'+f("sav")+'"><label for=oc>Cash balance (Ksh)</label><input id=oc type=number inputmode=numeric value="'+f("cash")+'"><label for=oo>Outstanding (Ksh)</label><input id=oo type=number inputmode=numeric value="'+f("out")+'"><label for=ol>Loans outstanding (Ksh)</label><input id=ol type=number inputmode=numeric value="'+f("loans")+'"><div class=bar><button class=btn onclick="ovSave()">Save figures</button></div></div>'}
+function ovSave(){var g=function(id){var v=$("#"+id).value;return v===""?null:+v};S.ovr={sav:g("os"),cash:g("oc"),out:g("oo"),loans:g("ol")};save();toast("Dashboard figures saved");render()}
+var A={},LG="",PF="";
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function hdr(){var n=(A&&A.n)||"CALIFONIA GROUP";$("header h1").textContent=n.toUpperCase();document.title=n;var g=$("#lg");if(LG){g.src=LG;g.hidden=false}else g.hidden=true}
+function F(k,l,t){return'<label for=ab_'+k+'>'+l+'</label><input id=ab_'+k+' type='+(t||"text")+' value="'+esc((A||{})[k])+'">'}
+function imgCard(k,u,ttl){var lg=k=="lg";return'<div class=card style="text-align:center"><b>'+ttl+'</b><div style="margin:10px 0">'+(u?'<img src="'+u+'" alt="'+ttl+'" style="width:'+(lg?120:150)+'px;height:'+(lg?120:150)+'px;object-fit:cover;border-radius:'+(lg?"16px":"50%")+';border:3px solid var(--gb)">':'<div class=mut>No picture yet</div>')+'</div><div class=bar style="justify-content:center"><label class=btn style="margin:0;display:inline-flex;align-items:center;cursor:pointer">'+(u?"Change":"Upload")+'<input type=file accept="image/*" hidden onchange="pick(\''+k+'\',this)"></label>'+(u?'<button class="btn alt" onclick="pick0(\''+k+'\')">Remove</button>':'')+'</div></div>'}
+function rAbt(){var a=A||{};if(RO)return roAbt(a);return'<h2 style="margin-top:0">About the group</h2><div class=two>'+imgCard("lg",LG,"Group logo")+imgCard("pf",PF,"Profile picture")+'</div><div class=card style="text-align:center"><div class=big style="font-size:26px">'+esc(a.n||"Califonia Group")+'</div><div class=mut>'+esc(a.m)+'</div></div><div class=card><b>Group details</b>'+F("n","Group name")+F("legal","Registered name")+F("m","Motto")+'<label for=ab_d>About us</label><textarea id=ab_d rows=6>'+esc(a.d)+'</textarea>'+F("ad","Address")+F("ar","Area of operation")+F("f","Founded","date")+F("ph","Group phone","tel")+F("em","Email","email")+'<div class=bar><button class=btn onclick="abSave()">Save details</button></div></div>'}
+function abSave(){var a={};["n","legal","m","d","ad","ar","f","ph","em"].forEach(function(k){a[k]=($("#ab_"+k).value||"").trim().slice(0,1500)});A=a;
+if(!(own&&db))return toast("Not signed in as administrator");db.doc("books/about").set(a).then(function(){hdr();toast("Group details saved")}).catch(function(e){toast("Not saved: "+((e&&e.message)||"error"))})}
+function putImg(k,u){var d=db.doc("books/"+(k=="lg"?"logo":"photo"));d.set({u:u}).then(function(){if(k=="lg")LG=u;else PF=u;hdr();render();toast(u?"Picture saved":"Picture removed")}).catch(function(e){toast("Not saved: "+((e&&e.message)||"error"))})}
+function pick0(k){if(confirm("Remove this picture?"))putImg(k,"")}
+function pick(k,inp){var f=inp.files[0];if(!f)return;if(!/^image\//.test(f.type)){toast("Choose an image file");return}
+var r=new FileReader();r.onerror=function(){toast("Could not read that file")};r.onload=function(){var im=new Image();im.onerror=function(){toast("That image could not be opened")};im.onload=function(){
+var M=k=="lg"?360:640,z=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(im.width*z));c.height=Math.max(1,Math.round(im.height*z));c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+var u=k=="lg"&&/png|webp|gif/.test(f.type)?c.toDataURL("image/png"):c.toDataURL("image/jpeg",.85);
+if(u.length>190000)u=c.toDataURL("image/jpeg",.7);if(u.length>230000){toast("That picture is too large. Try a smaller one.");return}
+if(!(own&&db))return toast("Not signed in as administrator");putImg(k,u)};im.src=r.result};r.readAsDataURL(f);inp.value=""}
+var RO=false;
+function lock(){var m=$("#m");
+m.querySelectorAll(".card").forEach(function(c){if(!c.hasAttribute("data-keep")&&c.querySelector("input,select,textarea"))c.remove()});
+m.querySelectorAll("button[onclick]").forEach(function(b){if(!/^(go\(|SH\(|SR\(|view|wa\(|mwa\(|ics\(|cp\()/.test(b.getAttribute("onclick")))b.remove()});
+m.querySelectorAll("label.btn").forEach(function(l){l.remove()});
+m.insertAdjacentHTML("afterbegin",'<div class=alert><span><b>View only</b> \u00b7 You can look around but only the administrator can make changes.'+(UPD?" Last updated "+new Date(UPD).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})+".":"")+'</span></div>')}
+function roAbt(a){var row=function(l,v){return v?'<div class=row><span class=nm>'+l+'<div class=mut>'+esc(v)+'</div></span></div>':""},im=function(u,z,r){return u?'<img src="'+u+'" alt="" style="width:'+z+'px;height:'+z+'px;object-fit:cover;border-radius:'+r+';border:3px solid var(--gb);margin:4px">':""};
+return'<h2 style="margin-top:0">About the group</h2><div class=card style="text-align:center">'+im(PF,150,"50%")+im(LG,100,"16px")+'<div class=big style="font-size:26px">'+esc(a.n||"Califonia Group")+'</div><div class=mut>'+esc(a.m)+'</div></div><div class=card>'+(a.d?'<p style="margin-top:0">'+esc(a.d)+'</p>':"")+row("Registered name",a.legal)+row("Address",a.ad)+row("Area of operation",a.ar)+row("Founded",a.f?fmt(a.f):"")+row("Phone",a.ph)+row("Email",a.em)+'</div>'}
+function mbPanel(){return'<div class=card><b>Members app: publish an update</b><p class=mut>The installed members\u2019 app shows a locked copy of your records. After you change anything, download a new data file here and replace data.json on your hosting. Members get it the next time they open the app.</p><label for=mp1>Members\u2019 passcode (8 or more characters)</label><input id=mp1 type=password autocomplete=off><label for=mp2>Type it again</label><input id=mp2 type=password autocomplete=off><div class=bar><button class=btn onclick="exportData()">Download data.json</button></div></div>'}
+async function exportData(){var pw=$("#mp1").value;if(pw.length<8)return toast("Use at least 8 characters");if(pw!==$("#mp2").value)return toast("The two passcodes do not match");
+try{var o={s:JSON.parse(JSON.stringify(S)),about:A||{},logo:LG||"",photo:PF||"",at:new Date().toISOString()};o.s.members.forEach(function(m){m.ph=""});
+var enc=new TextEncoder(),salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),km=await crypto.subtle.importKey("raw",enc.encode(pw),"PBKDF2",false,["deriveKey"]),
+k=await crypto.subtle.deriveKey({name:"PBKDF2",salt:salt,iterations:200000,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["encrypt"]),ct=await crypto.subtle.encrypt({name:"AES-GCM",iv:iv},k,enc.encode(JSON.stringify(o)));
+var b=function(u){var s="",a=new Uint8Array(u),i;for(i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s)};
+dl(JSON.stringify({v:1,s:b(salt),i:b(iv),c:b(ct)}),"data.json")}catch(e){toast("Could not create the file")}}
+var UPD="",RAW=null,IP=null;
+function b64d(b){return Uint8Array.from(atob(b),function(c){return c.charCodeAt(0)})}
+async function unlock(pw,raw){var enc=new TextEncoder(),km=await crypto.subtle.importKey("raw",enc.encode(pw),"PBKDF2",false,["deriveKey"]),k=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64d(raw.s),iterations:200000,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["decrypt"]),pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64d(raw.i)},k,b64d(raw.c));return JSON.parse(new TextDecoder().decode(pt))}
+function show(o){S=o.s;A=o.about||{};LG=o.logo||"";PF=o.photo||"";UPD=o.at||"";own=false;RO=true;fix();hdr();render()}
+async function getRaw(){try{var r=await fetch("data.json",{cache:"no-store"});if(!r.ok)throw 0;var raw=await r.json();try{localStorage.setItem("cg_raw",JSON.stringify(raw))}catch(e){}return raw}catch(e){try{return JSON.parse(localStorage.getItem("cg_raw"))}catch(x){return null}}}
+function ask(raw,msg){$("#nv").innerHTML="";$("#m").innerHTML='<div class=card style="text-align:center;margin-top:40px"><div class=big style="font-size:24px">Members only</div><p class=mut>'+(msg||"Enter the passcode from your group administrator.")+'</p><input id=pw type=password autocomplete=current-password placeholder="Passcode" style="max-width:280px"><div class=bar style="justify-content:center"><button class=btn id=pwb>Open</button></div></div>';
+function tryIt(){var v=$("#pw").value;if(!v)return;unlock(v,raw).then(function(o){try{localStorage.setItem("cg_pw",v)}catch(e){}RAW=raw;show(o)}).catch(function(){toast("Wrong passcode")})}
+$("#pwb").onclick=tryIt;$("#pw").onkeydown=function(e){if(e.key=="Enter")tryIt()}}
+async function boot(){gate("Opening\u2026");var raw=await getRaw();if(!raw)return gate("No data yet. Connect to the internet and open the app again.");
+var pw="";try{pw=localStorage.getItem("cg_pw")||""}catch(e){}
+if(pw){try{RAW=raw;return show(await unlock(pw,raw))}catch(e){}}
+ask(raw)}
+async function refresh(){var raw=await getRaw(),pw="";if(!raw||(RAW&&JSON.stringify(raw)==JSON.stringify(RAW)))return;try{pw=localStorage.getItem("cg_pw")||""}catch(e){}try{var o=await unlock(pw,raw);RAW=raw;show(o);toast("Updated")}catch(e){ask(raw,"The passcode was changed. Enter the new one.")}}
+async function loadAbout(){}
+async function dl(t,n){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/plain"}));a.download=n;document.body.appendChild(a);a.click();a.remove();toast("Saved "+n)}
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&S)refresh()});
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();IP=e;var b=document.createElement("button");b.className="btn";b.textContent="Install app";b.onclick=function(){IP.prompt();b.remove()};document.querySelector("header").insertBefore(b,$("#th"))});
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+$("#th").onclick=function(){var r=document.documentElement,d=r.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");r.setAttribute("data-theme",d=="dark"?"light":"dark")};
+boot();
+</script></body></html>
