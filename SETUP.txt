@@ -17,8 +17,8 @@ STEP 2 - Put the files online (free, GitHub Pages)
 4. After about 1-2 minutes your app is at:  https://YOURUSERNAME.github.io/califonia/
 
 STEP 3 - Members install it
-Send members the link and the passcode. On Android: open the link in Chrome, tap "Install app"
-(or the 3-dot menu > Install app / Add to Home screen). They enter the passcode once.
+Send each member the link, the passcode and their own membership number (e.g. Wilson 001, Nelson 004). On Android: open the link in Chrome, tap "Install app"
+(or the 3-dot menu > Install app / Add to Home screen). They register once with their name, membership number and the passcode.
 
 HOW TO PUSH AN UPDATE (about 1 minute)
 Whenever you change anything in your admin app:
