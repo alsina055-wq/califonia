@@ -71,6 +71,8 @@ html.bold body{font-weight:700}html.wide body{letter-spacing:.05em}html.caps h1,
 .wbeam{position:absolute;top:-20%;bottom:-20%;width:16%;left:-30%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,248,200,.9),transparent);filter:blur(7px);mix-blend-mode:screen;opacity:0;animation:wbeam 1.9s 1s ease-in-out forwards;pointer-events:none}
 @keyframes wfade{to{opacity:1}}@keyframes wray{from{background-position:100% 0}to{background-position:0% 0}}@keyframes wbeam{0%{left:-30%;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:110%;opacity:0}}
 @media (prefers-reduced-motion:reduce){.wbeam{display:none}.wnm,.wsm{animation-duration:.01s;animation-delay:0s}}
+.art{border:1px solid var(--line);border-radius:10px;margin:8px 0;background:var(--card)}.art summary{cursor:pointer;padding:13px 14px;font-weight:700;color:var(--gold);list-style:none;display:flex;align-items:center;gap:8px}.art summary::-webkit-details-marker{display:none}.art summary::after{content:"+";margin-left:auto;font-size:20px}.art[open] summary::after{content:"\2212"}.art .ab{padding:0 14px 12px}.art p{margin:8px 0}.cl{padding:9px 0;border-top:1px solid var(--line);line-height:1.55}.cl b{color:var(--gold)}
+dialog.wide{max-width:660px;width:94%}dialog textarea{margin-top:6px}
 </style></head><body><div id=splash><canvas width=720 height=720></canvas><div class=skip>TAP TO SKIP</div></div>
 <header><button id=hb class="btn alt" aria-label="Open menu" onclick="document.body.classList.toggle('mo')">☰</button><div class=brand><img id=lg alt="Group logo" hidden><h1>CALIFONIA GROUP</h1></div><button class="btn alt" id="th" aria-label="Switch theme">Theme</button></header>
 <main id="m"><div class="card mut">Loading…</div></main>
@@ -138,12 +140,11 @@ if(pend.length)h+='<h2>Completed turns without a payout record</h2><div class="c
 return h+'<h2>Payout history</h2><div class="card">'+(P.length?P.map(function(p){return '<div class="row"><span class="nm">'+N[p.m]+'<div class="mut">'+p.d.split("-").reverse().join("/")+' · \'+(p.k[0]=="L"?"Earlier round":"Round "+(+p.k.split("-")[0]+1))+\'</div></span><b>'+(p.a!=null?kes(p.a):"Amount not recorded")+'</b><button class="btn alt sm" aria-label="Remove payout" onclick="undo(\''+p.k+'\')">\u2715</button></div>'}).join(""):'<p class="mut">No payouts yet. Mark one as paid from the Rotation tab.</p>')+'</div>'}
 
 function rRul(){var o=[["Chairperson","Kanyare"],["Secretary","Nelson"],["Treasurer","Kim"]];
-return '<h2>California Digital Services</h2><p class="mut">Korogocho (@ Kim’s shop), Nairobi · Korogocho Ward, Ruaraka Sub-County</p>'+
+return '<h2>California Digital Services</h2><p class="mut">Korogocho (@ Kim’s shop), Nairobi · Korogocho Ward, Ruaraka Sub-County</p>'+rCons()+
 '<div class="card"><b>Officials</b>'+o.map(function(x){return '<div class="row"><span class="nm">'+x[1]+'<div class="mut">'+x[0]+'</div></span></div>'}).join("")+'</div>'+
 '<div class="card"><b>Pay by M-Pesa</b><div class="mut">YOUNG TOUCH HOLDINGS. Forward the confirmation message to Nelson.</div><div class="bar"><button class="btn" onclick="cp(\'2110272\')">Copy agent 2110272</button><button class="btn alt" onclick="cp(\'2105497\')">Copy store 2105497</button></div></div>'+
 '<div class="card"><b>Fees and fines</b><div class="row"><span class="nm">Joining fee</span><b>Ksh 500</b></div><div class="row"><span class="nm">Welfare</span><b>Ksh 150</b></div><div class="row"><span class="nm">Late to meeting</span><b>Ksh 50</b></div><div class="row"><span class="nm">Absent, no apology</span><b>Ksh 100</b></div><div class="row"><span class="nm">Late loan repayment</span><b>10% of installment</b></div></div>'+
 '<h2>Loan calculator</h2><div class="card" data-keep><label for="cm">Member</label><select id="cm" onchange="calc()">'+N.map(function(n,i){return '<option value="'+i+'">'+n+'</option>'}).join("")+'</select><label for="cl">Loan amount (Ksh)</label><input id="cl" type="number" inputmode="numeric" oninput="calc()"><label for="cmo">Months to repay (max 12)</label><input id="cmo" type="number" value="6" min="1" max="12" oninput="calc()"><div id="cr" class="mut" style="margin-top:10px">Enter an amount to see the monthly installment.</div></div>'+
-'<div class="card"><b>Key rules</b><p class="mut">Loans need 3 months active membership, up to 3× savings, and 2 guarantors. Interest is 10% a year on a reducing balance. Emergency loans are repaid within 30 days. Members stop being active after 3 months of non-payment. Disputes go: talk, Executive Committee (14 days), Arbitration (21 days), external mediator.</p></div>'+
 ''+mbPanel()+ovPanel()+secPanel()}
 function calc(){var m=+$("#cm").value,max=3*tot(m,"Savings"),a=+$("#cl").value,n=Math.min(12,Math.max(1,+$("#cmo").value||1)),r=.1/12,o="Maximum for "+N[m]+": <b>"+kes(max)+"</b>";
 if(a>0){var pm=r?a*r/(1-Math.pow(1+r,-n)):a/n;o+=a>max?'<br><span style="color:var(--bad)">Above the limit of 3× savings.</span>':'';o+='<br>Monthly installment: <b>'+kes(Math.round(pm))+'</b> · Total interest: <b>'+kes(Math.round(pm*n-a))+'</b>'}
@@ -196,7 +197,7 @@ function ics(id){var x=S.meet.filter(function(y){return y.id==id})[0],s=x.d.repl
 var rk=0,hf=0,RK=["w","m","y"];
 function sum(a,f){return a.reduce(function(s,x){return s+f(x)},0)}
 function fix(){S.loans=S.loans||[];S.welfare=S.welfare||[];S.meet=S.meet||[];S.inv=S.inv||[];S.members=S.members||[];S.ledger=S.ledger||[];S.pay=S.pay||[];S.pay.forEach(function(p){if(p.k.charAt(0)!="L"&&p.d<"2026-12-07")p.k="L"+p.k});var used={};S.members.forEach(function(m){if(m.no){m.no=pad(m.no);used[m.no]=1}});S.members.forEach(function(m,i){if(!m.no){var k=i+1;while(used[pad(k)])k++;m.no=pad(k);used[m.no]=1}});N.length=0;S.members.forEach(function(m){N.push(m.n)})}
-function cl(){$("#dlg").close()}
+function cl(){var D=$("#dlg");D.close();D.className=""}
 function clean(s){return String(s||"").replace(/[<>&"']/g,"").trim()}
 function owed(m){var q=S.members[m],wk=Math.max(1,Math.floor((new Date()-dd(q.j))/(7*DAY))+1),tg=Math.max(0,(q.tg||0)*wk-tot(m,"Savings")),wf=Math.max(0,150-tot(m,"Welfare")),ln=sum(S.loans.filter(function(l){return l.m==m}),function(l){return ls(l).bal});return{tg:tg,wf:wf,ln:ln,t:tg+wf+ln}}
 function turn(i){var c=cur(),r,d;for(r=c.c;r<c.c+2;r++){d=slot(r,i);if(!pastSlot(d))return d.toLocaleDateString("en-GB")}return"\u2014"}
@@ -247,7 +248,7 @@ function gate(t){$("#nv").innerHTML="";$("#m").innerHTML='<div class=card style=
 function save(){clearTimeout(tm);tm=setTimeout(function(){if(own&&db)db.doc("books/main").set({json:JSON.stringify(S)}).catch(function(e){toast("Not saved: "+((e&&e.message)||"error"))})},400)}
 function secPanel(){return'<div class=card><b>Security</b><p class=mut>Administrator'+(ME?": "+clean(ME):"")+'. Records are kept in the secured database. Only the owner account can read or change them, and other members have no access.</p>'+(loc()?'<p class=mut>Records saved on this device before were found.</p><div class=bar><button class=btn onclick="imp()">Import records from this device</button></div>':"")+'<div class=bar><button class="btn alt" onclick="bk()">Download full backup (JSON)</button></div><label for=rf>Restore from a backup file</label><input id=rf type=file accept=".json,application/json" onchange="rst(this)"></div>'}
 function imp(){var o=loc();if(o&&confirm("Replace the database records with the ones saved on this device?")){o.members=o.members||S.members;S=o;fix();save();try{localStorage.removeItem(KEY)}catch(e){}toast("Records imported");render()}}
-function bk(){var o=JSON.parse(JSON.stringify(S));o.about=A||{};o.logo=LG||"";o.photo=PF||"";dl(JSON.stringify(o,null,1),"califonia-backup.json")}
+function bk(){var o=JSON.parse(JSON.stringify(S));o.about=A||{};o.logo=LG||"";o.photo=PF||"";o.cons=CONS||"";dl(JSON.stringify(o,null,1),"califonia-backup.json")}
 function ledDlg(id){var e=S.ledger.filter(function(x){return x.id==id})[0],D=$("#dlg");D.innerHTML='<h2 style="margin-top:0">Edit entry</h2><label for=lm2>Member</label><select id=lm2>'+N.map(function(n,i){return'<option value='+i+(i==e.m?' selected':'')+'>'+n+'</option>'}).join("")+'</select><label for=lt2>Type</label><select id=lt2>'+["Savings","Welfare","Fine"].map(function(t){return'<option'+(t==e.t?' selected':'')+'>'+t+'</option>'}).join("")+'</select><label for=la2>Amount (Ksh)</label><input id=la2 type=number value='+e.a+'><label for=ld2>Date</label><input id=ld2 type=date value='+e.d+'><div class=bar><button class=btn onclick="ledOk(\''+id+'\')">Save</button><button class="btn alt" onclick="cl()">Cancel</button></div>';D.showModal()}
 function ledOk(id){var e=S.ledger.filter(function(x){return x.id==id})[0],a=+$("#la2").value;if(!(a>0))return toast("Enter an amount");e.m=+$("#lm2").value;e.t=$("#lt2").value;e.a=a;e.d=$("#ld2").value||e.d;save();cl();toast("Entry updated");render()}
 function delM(id){if(confirm("Delete this meeting and any fines recorded from its attendance?")){S.meet=S.meet.filter(function(y){return y.id!=id});S.ledger=S.ledger.filter(function(l){return String(l.id).indexOf("a"+id+"-")!=0});save();render()}}
@@ -256,7 +257,7 @@ if(u)return toast("This member has records. Delete those first.");if(!confirm("R
 function sh(o,k){if(o[k]>i)o[k]--}S.members.splice(i,1);
 S.ledger.forEach(function(e){sh(e,"m");if(e.id[0]=="a")e.id=e.id.replace(/-(\d+)$/,function(_,n){return"-"+(+n>i?n-1:n)})});S.loans.forEach(function(l){sh(l,"m");sh(l,"g1");sh(l,"g2")});S.welfare.forEach(function(w){sh(w,"m")});S.pay.forEach(function(p){sh(p,"m")});
 S.meet.forEach(function(y){var a={},k;for(k in y.att){if(+k!=i)a[+k>i?+k-1:+k]=y.att[k]}y.att=a});fix();save();toast("Member removed");render()}
-function rst(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!o.members||!o.ledger)throw 0;if(confirm("Replace all current records with this backup?")){var ab=o.about,lg=o.logo,pf=o.photo;delete o.about;delete o.logo;delete o.photo;S=o;fix();save();if(own&&db){if(ab!==undefined){A=ab||{};db.doc("books/about").set(A)}if(lg!==undefined){LG=lg;db.doc("books/logo").set({u:lg})}if(pf!==undefined){PF=pf;db.doc("books/photo").set({u:pf})}}hdr();toast("Backup restored");render()}}catch(e){toast("That file is not a valid backup")}inp.value=""};r.readAsText(f)}
+function rst(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!o.members||!o.ledger)throw 0;if(confirm("Replace all current records with this backup?")){var ab=o.about,lg=o.logo,pf=o.photo,cs=o.cons;delete o.about;delete o.logo;delete o.photo;delete o.cons;S=o;fix();save();if(own&&db){if(ab!==undefined){A=ab||{};db.doc("books/about").set(A)}if(lg!==undefined){LG=lg;db.doc("books/logo").set({u:lg})}if(pf!==undefined){PF=pf;db.doc("books/photo").set({u:pf})}if(cs!==undefined){CONS=cs;db.doc("books/constitution").set({t:cs})}}hdr();toast("Backup restored");render()}}catch(e){toast("That file is not a valid backup")}inp.value=""};r.readAsText(f)}
 var DK=iso(new Date());function chk(){var k=iso(new Date());if(k!=DK){DK=k;if(S)render()}}
 setInterval(chk,60000);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});
 function ov(k,v){return S.ovr&&S.ovr[k]!=null?S.ovr[k]:v}
@@ -281,14 +282,14 @@ if(!(own&&db))return toast("Not signed in as administrator");putImg(k,u)};im.src
 var RO=false;
 function lock(){var m=$("#m");
 m.querySelectorAll(".card").forEach(function(c){if(!c.hasAttribute("data-keep")&&c.querySelector("input,select,textarea"))c.remove()});
-m.querySelectorAll("button[onclick]").forEach(function(b){if(!/^(go\(|SH\(|SR\(|setP\(|resetP\(|hlp|view|wa\(|mwa\(|ics\(|cp\(|myIcs\(|notifyMe\()/.test(b.getAttribute("onclick")))b.remove()});
+m.querySelectorAll("button[onclick]").forEach(function(b){if(!/^(go\(|SH\(|SR\(|setP\(|resetP\(|hlp|conAll\(|view|wa\(|mwa\(|ics\(|cp\(|myIcs\(|notifyMe\()/.test(b.getAttribute("onclick")))b.remove()});
 m.querySelectorAll("label.btn").forEach(function(l){l.remove()});
 }
 function roAbt(a){var row=function(l,v){return v?'<div class=row><span class=nm>'+l+'<div class=mut>'+esc(v)+'</div></span></div>':""},im=function(u,z,r){return u?'<img src="'+u+'" alt="" style="width:'+z+'px;height:'+z+'px;object-fit:cover;border-radius:'+r+';border:3px solid var(--gb);margin:4px">':""};
 return'<h2 style="margin-top:0">About the group</h2><div class=card style="text-align:center">'+im(PF,150,"50%")+im(LG,100,"16px")+'<div class=big style="font-size:26px">'+esc(a.n||"Califonia Group")+'</div><div class=mut>'+esc(a.m)+'</div></div><div class=card>'+(a.d?'<p style="margin-top:0">'+esc(a.d)+'</p>':"")+row("Registered name",a.legal)+row("Address",a.ad)+row("Area of operation",a.ar)+row("Founded",a.f?fmt(a.f):"")+row("Phone",a.ph)+row("Email",a.em)+'</div>'}
 function mbPanel(){return'<div class=card><b>Members app: publish an update</b><p class=mut>The installed members\u2019 app shows a locked copy of your records. After you change anything, download a new data file here and replace data.json on your hosting. Members get it the next time they open the app.</p><label for=mp1>Members\u2019 passcode (8 or more characters)</label><input id=mp1 type=password autocomplete=off><label for=mp2>Type it again</label><input id=mp2 type=password autocomplete=off><div class=bar><button class=btn onclick="exportData()">Download data.json</button></div></div>'}
 async function exportData(){var pw=$("#mp1").value;if(pw.length<8)return toast("Use at least 8 characters");if(pw!==$("#mp2").value)return toast("The two passcodes do not match");
-try{var o={s:JSON.parse(JSON.stringify(S)),about:A||{},logo:LG||"",photo:PF||"",at:new Date().toISOString()};o.s.members.forEach(function(m){m.ph=""});
+try{var o={s:JSON.parse(JSON.stringify(S)),about:A||{},logo:LG||"",photo:PF||"",cons:CONS||"",at:new Date().toISOString()};o.s.members.forEach(function(m){m.ph=""});
 var enc=new TextEncoder(),salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),km=await crypto.subtle.importKey("raw",enc.encode(pw),"PBKDF2",false,["deriveKey"]),
 k=await crypto.subtle.deriveKey({name:"PBKDF2",salt:salt,iterations:200000,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["encrypt"]),ct=await crypto.subtle.encrypt({name:"AES-GCM",iv:iv},k,enc.encode(JSON.stringify(o)));
 var b=function(u){var s="",a=new Uint8Array(u),i;for(i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s)};
@@ -296,7 +297,7 @@ dl(JSON.stringify({v:1,s:b(salt),i:b(iv),c:b(ct)}),"data.json")}catch(e){toast("
 var UPD="",RAW=null,IP=null;
 function b64d(b){return Uint8Array.from(atob(b),function(c){return c.charCodeAt(0)})}
 async function unlock(pw,raw){var enc=new TextEncoder(),km=await crypto.subtle.importKey("raw",enc.encode(pw),"PBKDF2",false,["deriveKey"]),k=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64d(raw.s),iterations:200000,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["decrypt"]),pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64d(raw.i)},k,b64d(raw.c));return JSON.parse(new TextDecoder().decode(pt))}
-function show(o){S=o.s;A=o.about||{};LG=o.logo||"";PF=o.photo||"";UPD=o.at||"";own=false;RO=true;fix();var me="";try{me=localStorage.getItem("cg_me")||""}catch(e){}ME_I=me?findMe(o,null,me):-1;hdr();render();if(ME_I>=0)welcome(S.members[ME_I].n)}
+function show(o){S=o.s;A=o.about||{};LG=o.logo||"";PF=o.photo||"";CONS=o.cons||"";UPD=o.at||"";own=false;RO=true;fix();var me="";try{me=localStorage.getItem("cg_me")||""}catch(e){}ME_I=me?findMe(o,null,me):-1;hdr();render();if(ME_I>=0)welcome(S.members[ME_I].n)}
 async function getRaw(){try{var r=await fetch("data.json",{cache:"no-store"});if(!r.ok)throw 0;var raw=await r.json();try{localStorage.setItem("cg_raw",JSON.stringify(raw))}catch(e){}return raw}catch(e){try{return JSON.parse(localStorage.getItem("cg_raw"))}catch(x){return null}}}
 var ME_I=-1;
 function norm(s){return String(s||"").trim().toLowerCase().replace(/\s+/g," ")}
@@ -360,7 +361,7 @@ image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r
 download:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',
 calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/>'};
 var NI={help:"chat",set:"gear",dash:"home",mem:"users",led:"bank",rot:"cal",inv:"chart",fun:"coins",mt:"event",his:"receipt",rep:"file",abt:"info",rul:"shield"};
-var HK=[[/help|assistant/,"chat"],[/settings/,"gear"],[/appearance|colour/,"palette"],[/^text$|font/,"type"],[/members app|backup|publish/,"download"],[/loan/,"coins"],[/welfare/,"heart"],[/fine/,"alert"],[/saving|balance|payment|ledger/,"bank"],[/invest/,"chart"],[/meeting|attendance|schedule/,"event"],[/rotation|round|up next|completed|dates|turn/,"cal"],[/recent|history|entries|transaction|past/,"receipt"],[/report|period|weekly|monthly|annual/,"file"],[/member|officials|register/,"users"],[/about|details/,"info"],[/picture|logo/,"image"],[/security|rules|figures/,"shield"],[/m-pesa|pay by|fees|payout/,"wallet"],[/calculator/,"calc"]];
+var HK=[[/constitution/,"file"],[/help|assistant/,"chat"],[/settings/,"gear"],[/appearance|colour/,"palette"],[/^text$|font/,"type"],[/members app|backup|publish/,"download"],[/loan/,"coins"],[/welfare/,"heart"],[/fine/,"alert"],[/saving|balance|payment|ledger/,"bank"],[/invest/,"chart"],[/meeting|attendance|schedule/,"event"],[/rotation|round|up next|completed|dates|turn/,"cal"],[/recent|history|entries|transaction|past/,"receipt"],[/report|period|weekly|monthly|annual/,"file"],[/member|officials|register/,"users"],[/about|details/,"info"],[/picture|logo/,"image"],[/security|rules|figures/,"shield"],[/m-pesa|pay by|fees|payout/,"wallet"],[/calculator/,"calc"]];
 function ic(k){return IC[k]?'<svg class=ic viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>':""}
 function hk(t){t=t.toLowerCase();for(var i=0;i<HK.length;i++)if(HK[i][0].test(t))return HK[i][1];return""}
 function tt(t){return sum(S.ledger.filter(function(e){return e.t==t}),function(e){return e.a}).toLocaleString()}
@@ -450,6 +451,7 @@ if(i<0)return"Registered members see their own savings here. The Ledger page sho
 [/where|find|see|view|page|menu|navigate|open|show me/i,function(){return"<b>Where to find things</b><br>\u2022 Home: totals and your account<br>\u2022 Members: the member list<br>\u2022 Ledger: savings, fines and payments<br>\u2022 Rotation: who gets paid and when<br>\u2022 Funds: loans and welfare<br>\u2022 Meetings: dates and attendance<br>\u2022 History: all money in and out<br>\u2022 Settings: theme, text, privacy, About<br>\u2022 Rules: fees, fines, how to pay<br>Open the menu with the \u2630 button."}],
 [/help|what can you|topics|menu of/i,function(){return"I can help with: <b>your turn and countdown</b>, <b>your savings and fines</b>, <b>loan rules and calculations</b>, <b>how to pay</b>, <b>meetings</b>, <b>settings</b> and <b>where to find things</b> in the app. Just ask!"}]];
 function hAnswer(t){var k,r;for(k=0;k<HI.length;k++)if(HI[k][0].test(t)){r=HI[k][1](t);if(r)return r}
+var cc=hCons(t);if(cc)return cc;
 return/\b(weather|football|news|joke|recipe|politic|bitcoin|movie|song|translate|homework)\b/i.test(t)?"I can only help with matters inside the Califonia Group app. Is there something about the app I can help with?":"I\u2019m not sure I understood. I can help with your turn, savings, fines, loans, payments, meetings and settings. Try one of the buttons below, or ask in other words."}
 var HQ=["When is my turn","My savings","Calculate a loan","Fines and penalties","How do I pay","Next meeting","Hide my savings","Install the app"];
 function hlpInit(){var i=hMe();HC=[{r:"b",h:"Hello"+(i>=0?" "+esc(S.members[i].n):"")+"! I\u2019m the Califonia help assistant. Ask me about your turn, savings, loans, fines, payments or how to use the app."}]}
@@ -464,6 +466,83 @@ function welcome(nm){if(!nm)return;try{if(sessionStorage.getItem("cg_wel"))retur
 var o=document.createElement("div");o.id="wel";o.innerHTML='<div class=wbox><div class=wsm>WELCOME</div><div class=wnm></div><div class=wbeam></div></div>';o.querySelector(".wnm").textContent=String(nm).toUpperCase();o.style.display="none";document.body.appendChild(o);
 var gone=false;function end(){if(gone)return;gone=true;o.className="out";setTimeout(function(){if(o.parentNode)o.parentNode.removeChild(o);go("dash")},550)}
 o.onclick=end;var t0=Date.now();(function wait(){if(document.getElementById("splash")&&Date.now()-t0<9000)return setTimeout(wait,150);o.style.display="flex";void o.offsetWidth;o.className="in";setTimeout(end,3600)})()}
+var CONS="";
+var CONS_DEFAULT=`# CONSTITUTION OF CALIFORNIA DIGITAL SERVICES
+## Document 4: Group Governance Rules & Mandate
+PREAMBLE
+WE, the undersigned members of California Digital Services, having voluntarily come together to promote our socio-economic welfare, table banking, and mutual community development, DO HEREBY ADOPT AND BIND OURSELVES to this Constitution.
+ARTICLE 1: NAME, ADDRESS & AREA OF OPERATION
+• 1.1 Name: The official name of the group shall be California Digital Services (hereinafter referred to as “the Group”).
+• 1.2 Registered Address: The official physical address and contact location of the group shall be Korogocho (@ Kim’s shop), Nairobi, Kenya.
+• 1.3 Area of Operation: The group shall primarily operate within Korogocho Ward, Ruaraka Sub-County, Nairobi County.
+ARTICLE 2: OBJECTIVES & PURPOSE
+• 2.1 Savings & Financial Empowerment: To encourage regular savings among members and establish a revolving loan fund (Table Banking / Chama).
+• 2.2 Welfare Support: To provide social, financial, and emergency assistance to members in times of need or celebration.
+• 2.3 Economic Development: To initiate joint income-generating projects and investments for the economic benefit of members.
+• 2.4 Capacity Building: To train members on financial literacy, leadership, and entrepreneurship skills.
+ARTICLE 3: MEMBERSHIP RULES & DUES
+• 3.1 Eligibility: Membership is open to individuals aged 18 years and above who reside in or operate business in the target area and agree to abide by this Constitution.
+• 3.2 Registration Fee: Every newly admitted member shall pay a non-refundable joining fee of Ksh 500.
+• 3.3 Weekly Savings Contribution: Members shall make a flexible weekly savings contribution of any amount, depending on individual financial capability.
+• 3.4 Welfare Fund: A mandatory welfare contribution of Ksh 150 shall be paid per member.
+• 3.5 Termination of Membership: Membership may be terminated due to voluntary resignation, persistent non-payment of contributions for 3 consecutive months, or gross misconduct by a two-thirds majority vote of the general assembly.
+ARTICLE 4: EXECUTIVE COMMITTEE & GOVERNANCE
+The affairs of the Group shall be managed by an Executive Committee elected by members during an Annual General Meeting (AGM) for a term of 2 Years. The leadership committee is as follows:
+• 4.1 Chairperson (Chairman): Kanyare. Shall preside over all meetings, represent the group externally, and act as a key bank account signatory.
+• 4.2 Secretary: Nelson. Shall maintain accurate minutes, handle correspondence, manage membership records, and act as an account signatory.
+• 4.3 Treasurer: Kim. Shall manage financial accounts, collect contributions, keep financial records, and act as a mandatory account signatory for all banking operations.
+ARTICLE 5: MONTHLY MEETINGS & SCHEDULE FLEXIBILITY
+To accommodate members’ dynamic schedules and adapt to any unavoidable circumstances, meeting logistics are structured with built-in flexibility:
+• 5.1 Meeting Frequency: The group shall hold official monthly meetings to review financial reports, evaluate loan requests, and address welfare matters.
+• 5.2 Dynamic Schedule Updates: The precise meeting date, time, and agenda shall be determined by the Executive Committee and communicated to all members at least 7 days in advance.
+• 5.3 Emergency Adjustments: In case of sudden scheduling conflicts or unexpected disruptions, the Chairperson and Secretary reserve the right to shift or postpone the scheduled monthly meeting date, provided that an explicit notification is sent to the official member communication channel immediately.
+• 5.4 Attendance and Lateness Fines: Any member arriving after the officially designated start time of the communicated monthly meeting shall pay a fine of Ksh 50. Any member who fails to attend a scheduled monthly meeting completely without an official apology accepted by the executive committee shall be penalized with a fine of Ksh 100.
+ARTICLE 6: COLLECTION OF CONTRIBUTIONS & FINES
+To ensure flexible, convenient, and transparent financial tracking, all weekly savings, welfare funds, and meeting fines shall be remitted through the following authorized channels:
+• 6.1 Digital M-Pesa Remittance: Members may deposit their dues electronically using the group’s official M-Pesa Agent channel:
+M-Pesa Agent Number: 2110272
+Store Number: 2105497
+Registered Name: YOUNG TOUCH HOLDINGS
+Members remitting via M-Pesa must forward the official transaction confirmation message to the Secretary (Nelson) for prompt accounting.
+• 6.2 Cash Handover: Physical cash payments are strictly accepted at the group’s official station located at Korogocho (@ Kim’s shop). All cash transactions must be handed over directly to the Treasurer (Kim). The Treasurer shall issue an immediate receipt or update the member’s physical contribution book.
+ARTICLE 7: LOAN TERMS & INTEREST RATES
+• 7.1 Loan Eligibility: A member must have been active for at least 3 months and be fully paid up on all weekly and monthly financial obligations to qualify for a loan.
+• 7.2 Maximum Loan Limit: A member can borrow up to 3 times their total accumulated savings, subject to the availability of funds in the revolving pool.
+• 7.3 Guarantorship: Every loan must be fully guaranteed by at least two active members of the group whose total savings cover the loan amount. Guarantors are held liable if the borrower defaults.
+• 7.4 Interest Rate: Loans shall attract a reducing balance interest rate of 10% per annum (or a fixed interest rate agreed upon by the general assembly).
+• 7.5 Repayment Period: All standard development loans must be repaid within a maximum period of 12 months. Short-term emergency or “Chap Chap” loans must be fully repaid within 1 month (30 days).
+• 7.6 Late Payment Penalties: Any loan repayment made past the established due date shall attract a mandatory 10% penalty on the outstanding installment amount.
+ARTICLE 8: DISPUTE RESOLUTION PROCEDURE
+• Step 1 — Amicable Mutual Mediation: Disputing parties are encouraged to resolve the matter privately and amicably in the spirit of brotherhood and mutual understanding.
+• Step 2 — Executive Committee Intervention: If a private resolution fails, the aggrieved party shall submit a written complaint to the Secretary. The Executive Committee shall summon both parties within 14 days to hear the matter and deliver a fair determination.
+• Step 3 — Internal Arbitration Committee: If a party is dissatisfied with the Executive Committee’s decision, an independent ad-hoc Arbitration Committee consisting of 3 trusted, non-conflicted group members shall be appointed by the General Assembly to issue final internal recommendations within 21 days.
+• Step 4 — Legal & External Mediation: If internal arbitration fails, the dispute shall be referred to a certified local mediator or the relevant regulatory body governing self-help groups in Kenya before any party resorts to formal litigation.
+ARTICLE 9: EXECUTION & ADOPTION
+We, the elected executive officials of California Digital Services, certify that this constitution has been formally evaluated, updated, and adopted by the general membership on this day.
+• Chairman: Kanyare
+• Secretary: Nelson
+• Treasurer: Kim`;
+function consTc(s){return s.toLowerCase().replace(/(^|[\s(\/-])([a-z])/g,function(a,b,c){return b+c.toUpperCase()}).replace(/ (Of|And|The|In|On|To|For|A) /g,function(w){return w.toLowerCase()})}
+function consParse(t){var out=[],cur=null,doc={title:"",sub:""};
+String(t||"").split(/\r?\n/).forEach(function(l){l=l.replace(/\*\*/g,"").trim();if(!l)return;var m;
+if((m=l.match(/^##\s+(.*)/))){doc.sub=m[1];return}if((m=l.match(/^#\s+(.*)/))){doc.title=m[1];return}
+if(/^PREAMBLE$/i.test(l)){cur={h:"Preamble",items:[]};out.push(cur);return}
+if((m=l.match(/^ARTICLE\s+(\d+)\s*[:.\u2013-]\s*(.*)$/i))){cur={h:"Article "+m[1]+" \u2014 "+consTc(m[2]),items:[]};out.push(cur);return}
+if(!cur){cur={h:"Introduction",items:[]};out.push(cur)}
+if((m=l.match(/^[\u2022*-]\s*(?:(\d+(?:\.\d+)*)\s+)?([^:]{1,90}?):\s*(.*)$/)))cur.items.push({k:"c",n:m[1]||"",h:m[2],x:m[3]});
+else if((m=l.match(/^[\u2022*-]\s*(.*)$/)))cur.items.push({k:"c",n:"",h:"",x:m[1]});
+else cur.items.push({k:"p",x:l})});return{doc:doc,arts:out}}
+function rCons(){var P=consParse(CONS||CONS_DEFAULT);
+var h='<h2>Constitution</h2><div class=card data-keep><div class=big style="font-size:20px">'+esc(P.doc.title||"Constitution")+'</div><div class=mut>'+esc(P.doc.sub)+'</div><div class=bar><button class="btn alt" onclick="conAll(1)">Expand all</button><button class="btn alt" onclick="conAll(0)">Collapse all</button>'+(RO?'':'<button class=btn onclick="consEdit()">Edit constitution</button>')+'</div></div>';
+return h+P.arts.map(function(a,i){return'<details class=art'+(i==0?' open':'')+'><summary>'+esc(a.h)+'</summary><div class=ab>'+a.items.map(function(x){return x.k=="p"?'<p>'+esc(x.x)+'</p>':'<div class=cl>'+((x.n||x.h)?'<b>'+(x.n?esc(x.n)+' ':'')+esc(x.h)+'</b>'+(x.x?' \u2014 ':''):'')+esc(x.x)+'</div>'}).join("")+'</div></details>'}).join("")}
+function conAll(o){var a=document.querySelectorAll("#m details.art"),i;for(i=0;i<a.length;i++)a[i].open=!!o}
+function consEdit(){if(RO)return;var D=$("#dlg");D.className="wide";D.innerHTML='<h2 style="margin-top:0">Edit constitution</h2><p class=mut>Start each article with <b>ARTICLE 1: TITLE</b>. Start each clause with a bullet, like <b>\u2022 1.1 Heading: text</b>. A line starting with # is the title.</p><textarea id=cse rows=14 style="min-height:42vh"></textarea><div class=bar><button class=btn onclick="consSave()">Save</button><button class="btn alt" onclick="consReset()">Restore original</button><button class="btn alt" onclick="cl()">Cancel</button></div>';$("#cse").value=CONS||CONS_DEFAULT;D.showModal()}
+function consSave(){var t=($("#cse").value||"").trim();if(!t)return toast("The constitution cannot be empty");if(t.length>60000)return toast("That text is too long");if(!(own&&db))return toast("Not signed in as administrator");
+db.doc("books/constitution").set({t:t,at:new Date().toISOString()}).then(function(){CONS=t;cl();toast("Constitution saved");render()}).catch(function(e){toast("Not saved: "+((e&&e.message)||"error"))})}
+function consReset(){if(confirm("Replace the text in the box with the original constitution?"))$("#cse").value=CONS_DEFAULT}
+function hCons(t){var P=consParse(CONS||CONS_DEFAULT),W=t.toLowerCase().replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(function(w){return w.length>3&&!/^(what|when|does|that|this|with|have|from|about|your|there|they|will|would|could|should|which|where|much|many|constitution|group)$/.test(w)}),best=null,bs=0;
+P.arts.forEach(function(a){a.items.forEach(function(x){var tx=((x.h||"")+" "+(x.x||"")).toLowerCase(),sc=0;W.forEach(function(w){if(tx.indexOf(w)>-1)sc++});if(sc>bs){bs=sc;best={a:a.h,x:x}}})});
+if(bs<2||!best)return null;return"The constitution says (<b>"+esc(best.a)+(best.x.n?", clause "+esc(best.x.n):"")+"</b>): "+esc(best.x.x||best.x.h)+hGo("rul","Open the Constitution")}
 applyPrefs();if(window.matchMedia)try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(){if(!P.theme||P.theme=="auto")applyPrefs()})}catch(e){}
 $("#th").onclick=function(){P.theme=resolvedTheme()=="dark"?"light":"dark";savePrefs();applyPrefs();if(tab=="set")render()};
 boot();
